@@ -71,3 +71,22 @@ def test_mock_structured_adapter(monkeypatch):
             adapter(original, criteria, fresh=True)
         with pytest.raises(RuntimeError, match="cap"):
             adapter(original, criteria, fresh=True)
+
+
+def test_live_comparison_uses_shared_trials_and_ties(tmp_path):
+    url = f"sqlite:///{tmp_path / 'comparison.sqlite3'}"
+    with TestClient(create_app(url)) as client:
+        response = client.get("/api/compare", params=dict(role="pilot", k=3, kind="paraphrase"))
+        assert response.status_code == 200
+        pair_report = response.json()
+        rows = {row["method"]: row for row in pair_report["rows"]}
+        assert set(rows) == {"tfidf", "evidence", "semantic"}
+        assert len(pair_report["pair_ids"]) == 8
+        assert (rows["tfidf"]["flips"], rows["tfidf"]["cutoff_ties"]) == (3, 0)
+        assert (rows["semantic"]["flips"], rows["semantic"]["valid"]) == (3, 8)
+        assert (rows["evidence"]["flips"], rows["evidence"]["cutoff_ties"], rows["evidence"]["untied_flips"]) == (1, 1, 0)
+        assert client.get("/api/compare?role=pilot&k=8&kind=removal").status_code == 422
+        assert client.get("/api/compare?role=pilot&k=3&kind=anything").status_code == 422
+        removal = client.get("/api/compare?role=pilot&k=3&kind=removal").json()
+        assert len(removal["pair_ids"]) == 4
+        assert {row["valid"] for row in removal["rows"]} == {4}

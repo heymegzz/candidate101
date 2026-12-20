@@ -127,20 +127,48 @@ function Downloads({ run }) {
   ))}</div>
 }
 
-function Methods({ run, methods }) {
-  const [comparison, setComparison] = useState(null)
+function MethodComparison({ run, methods, kind }) {
+  const [result, setResult] = useState(null)
   const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  async function compare() {
-    setError('')
-    setBusy(true)
-    try {
-      const records = await Promise.all(methods.filter(m => m.available).map(m =>
-        m.id === run.method ? run : api('runs', { role: run.role, method: m.id, k: run.k })))
-      setComparison(records)
-    } catch (e) { setError(e.message) }
-    finally { setBusy(false) }
-  }
+  const [retry, setRetry] = useState(0)
+  const settings = new URLSearchParams({ role: run.role, k: run.k, kind }).toString()
+
+  useEffect(() => {
+    let active = true
+    api(`compare?${settings}`).then(data => {
+      if (active) setResult(data)
+    }).catch(problem => {
+      if (active) setError(problem.message)
+    })
+    return () => { active = false }
+  }, [settings, retry])
+
+  return <section className="panel padded method-compare" id="method-comparison" tabIndex={-1} aria-label="Compare scoring methods">
+    <h3>Compare scoring methods</h3>
+    <p className="muted">{run.role_name} · K = {run.k} · {transformations[kind]}</p>
+    {error && <p role="alert">{error} <button onClick={() => { setError(''); setRetry(retry + 1) }}>Retry</button></p>}
+    {!result && !error && <p role="status" className="muted">Comparing the same trials…</p>}
+    {result && <>
+      <table aria-label="Shortlist flips by method">
+        <thead><tr><th scope="col">Method</th><th scope="col">Flips / valid</th><th scope="col">Cutoff ties</th><th scope="col">Flips / untied</th></tr></thead>
+        <tbody>{result.rows.map(row => {
+          const method = methods.find(item => item.id === row.method)
+          return <tr key={row.method}>
+            <th scope="row">{method.name}{method.source === 'precomputed' && <small>Precomputed embeddings</small>}</th>
+            <td>{ratio(row.flips, row.valid)}</td><td>{row.cutoff_ties}</td><td>{ratio(row.untied_flips, row.untied)}</td>
+          </tr>
+        })}</tbody>
+      </table>
+      <p className="muted">{result.pair_ids.length} shared valid trials. A flip is the edited profile crossing the shortlist boundary. Cutoff ties count trials tied at K in either ranking.</p>
+      <details><summary>Method limitations</summary>
+        <ul>{methods.filter(method => method.available).map(method =>
+          <li key={method.id}><strong>{method.name}.</strong> {method.limits}</li>)}</ul>
+      </details>
+    </>}
+  </section>
+}
+
+function Methods({ run, methods, kind }) {
   return <section className="section">
     <div className="section-head"><div><h2>Method &amp; limits</h2><p className="muted">Settings and provenance for this run.</p></div><Downloads run={run} /></div>
     <div className="pair-grid">
@@ -159,19 +187,9 @@ function Methods({ run, methods }) {
         <dl className="metadata"><dt>Run ID</dt><dd>{run.id}</dd><dt>Seed</dt><dd>{run.seed ?? 'Supplied pilot'}</dd>
           <dt>Version</dt><dd>{run.version}</dd><dt>Fixture hash</dt><dd>{run.data_hash}</dd><dt>Engine hash</dt><dd>{run.engine_hash}</dd></dl>
         <details><summary>Exact configuration and dependencies</summary><pre>{JSON.stringify({ ...run.settings, dependencies: run.dependencies }, null, 2)}</pre></details>
-        <h3>Compare methods</h3><p>Rows use the intersection of valid pair IDs for the selected role and K.</p>
-        <button onClick={compare} disabled={busy}>{busy ? 'Comparing…' : 'Compare available methods'}</button>
-        {error && <p role="alert">{error}</p>}
-        {comparison && <div className="table-scroll"><table><thead><tr><th>Method</th>{Object.values(transformations).map(label => <th key={label}>{label}</th>)}</tr></thead>
-          <tbody>{comparison.map(item => <tr key={item.method}><th>{methods.find(m => m.id === item.method).name}</th>
-            {Object.keys(transformations).map(kind => {
-              const shared = item.rows.filter(row => row.kind === kind && row.status === 'valid' &&
-                comparison.every(other => other.rows.some(candidate => candidate.id === row.id && candidate.status === 'valid')))
-              return <td key={kind}>{ratio(shared.filter(row => row.flip).length, shared.length)}</td>
-            })}</tr>)}</tbody>
-        </table></div>}
       </div>
     </div>
+    <MethodComparison key={`${run.role}:${run.k}:${kind}`} run={run} methods={methods} kind={kind} />
   </section>
 }
 
@@ -277,8 +295,8 @@ function App() {
           <label>Text change<select value={kind} onChange={e => setKind(e.target.value)}>{Object.entries(transformations).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label>
           <button onClick={reset}>Reset</button>
         </fieldset>
-        <div className="runline"><span><strong>LOCAL RUN</strong> <code>{run.id}</code> <span>·</span> {run.pool_size} profiles <span>·</span> {counts.valid} valid trials</span>
-          <Downloads run={run} /></div>
+        <div className="runline"><span><strong>LOCAL RUN</strong> <code>{run.id}</code> <span>·</span> {run.pool_size} profiles <span>·</span> {counts.valid} valid trials{run.settings.model?.source === 'precomputed' && <> <span>·</span> Precomputed MiniLM embeddings</>}</span>
+          <div className="run-actions"><a href="#method-comparison">Compare methods</a><Downloads run={run} /></div></div>
         <div className="result" aria-live="polite">
           <div className="result-count">{ratio(counts.flips, counts.valid)}</div>
           <div><h2>{counts.valid ? (counts.flips ? 'Shortlist flips' : 'No shortlist flips') : 'No valid trials'}</h2>
@@ -305,11 +323,19 @@ function App() {
             </tr>)}</tbody>
           </table></div>
         </details>
+        <MethodComparison key={`${run.role}:${run.k}:${kind}`} run={run} methods={data.methods} kind={kind} />
       </section>}
-      {run && tab === 'method' && <Methods key={run.id} run={run} methods={data.methods} />}
+      {run && tab === 'method' && <Methods key={run.id} run={run} methods={data.methods} kind={kind} />}
       {tab === 'missing' && <Missing />}
     </main>
-    <footer className="shell">Candidate #101 <span>·</span> Independent experiment with synthetic profiles</footer>
+    <footer className="shell">
+      <span>Built by Meghna Nair</span>
+      <div className="footer-links" role="group" aria-label="Author links">
+        <a href="https://megzzportfolio.vercel.app/">Portfolio</a>
+        <a href="https://github.com/heymegzz">GitHub profile</a>
+        <a href="https://github.com/heymegzz/candidate101">Project repository</a>
+      </div>
+    </footer>
   </>
 }
 

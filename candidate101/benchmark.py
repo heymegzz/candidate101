@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = (ROOT / "data/fixtures.json").read_bytes()
 ROLES = json.loads(SOURCE)
 EPSILON = 1e-12
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PROVENANCE = "Independent experiment · synthetic data"
 KINDS = ("paraphrase", "reorder", "identical", "removal")
 ENGINE_HASH = sha256(b"".join((ROOT / name).read_bytes() for name in
@@ -26,12 +26,14 @@ ENGINE_HASH = sha256(b"".join((ROOT / name).read_bytes() for name in
 
 def methods():
     reason = semantic_reason()
+    model_source = semantic_settings()["source"] if reason is None else None
     return [
         dict(id="tfidf", name="TF-IDF cosine", available=True,
              limits="Unigram overlap rewards shared words and misses synonyms."),
         dict(id="evidence", name="Evidence rubric", available=True,
              limits="Curated sentence rules can miss implicit, unfamiliar or compound statements. Ranks use the conservative lower bound."),
         dict(id="semantic", name="MiniLM cosine", available=reason is None, reason=reason,
+             source=model_source,
              limits="Related language can score highly even when ownership or negation differs."),
         dict(id="llm", name="Structured LLM", available=False,
              reason="CLI only. Requires explicit provider opt-in, a model and an API key.",
@@ -93,6 +95,17 @@ def metrics(rows):
                 median_change=median(r["rank_change"] for r in valid) if valid else None,
                 excluded=sum(r["status"] == "excluded" for r in rows),
                 failures=sum(r["status"] == "error" for r in rows))
+
+
+def pair_comparison(records, kind):
+    """Score the same valid pair IDs for each method at fixed role, K and transform."""
+    maps = {
+        record["method"]: {row["id"]: row for row in record["rows"]
+                           if row["kind"] == kind and row["status"] == "valid"}
+        for record in records
+    }
+    shared = sorted(set.intersection(*(set(rows) for rows in maps.values()))) if maps else []
+    return shared, {method: metrics([rows[key] for key in shared]) for method, rows in maps.items()}
 
 
 def relevance(order, labels, k):

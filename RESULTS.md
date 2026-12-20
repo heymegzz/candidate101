@@ -25,7 +25,7 @@ P1's score fell from 0.5946 to 0.1514. P7 replaced it in that trial. Each row us
 | Analytics | Evidence rubric | 0/12 | 0/12 | 0/12 | 3/8 |
 | Analytics | MiniLM | 3/12 | 3/12 | 0/12 | 3/8 |
 
-Each cell is edited-profile flips / valid trials. Every role had four removal exclusions, with reasons in the exports. Other transformation rows were valid. The three methods share identical valid denominators within each pool and transformation in this run.
+MiniLM scores are computed from genuine MiniLM embeddings generated offline for the fixed fixture. The published bundle and manifest record the model revision, fixture hash and vector hash. Each cell is edited-profile flips / valid trials. Every role had four removal exclusions, with reasons in the exports. Other transformation rows were valid. The three methods share identical valid denominators within each pool and transformation in this run.
 
 - The expanded TF-IDF and MiniLM runs each had 9/36 paraphrase flips. MiniLM also had 8/36 sentence-order flips. Identical-text controls produced zero flips for all three methods. This experiment found order sensitivity with the pinned MiniLM snapshot.
 - The rubric had 0/36 paraphrase flips across the expanded fixture. All 12 backend rubric trials had a tied cutoff, leaving an untied denominator of zero. The single pilot rubric flip was also at a tied cutoff. The fixture reuses curated language across rubric tests, so its stability does not establish broader validity.

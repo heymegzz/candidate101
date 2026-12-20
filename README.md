@@ -2,7 +2,27 @@
 
 **Same work. Different wording. Same shortlist?**
 
+[Open the live reviewer demo](https://candidate101.onrender.com/) · [Experiment results](RESULTS.md) · [Verification](TESTING.md)
+
 Candidate #101 is an independent experiment with synthetic data. Each trial replaces one profile with an alternative text and ranks it against the original pool. A separate case tests what happens when a reply supplies missing evidence. The app opens on the computed eight-profile pilot with a shortlist of three.
+
+## Architecture
+
+- **React and Vite** render the benchmark, rank movements, edited text and evidence. The methods table refreshes when the fixture, shortlist size or transformation changes.
+- **FastAPI** serves the built frontend and the benchmark API on one origin. Scoring accepts only registered fixtures. The three scoring methods use TF-IDF, a weighted evidence rubric, and cosine similarity on MiniLM embeddings.
+- **SQLAlchemy and SQLite** store deterministic run records for lookup and exports. Set `DATABASE_URL` to use PostgreSQL in deployments that need persistence across restarts.
+- **The Docker image on Render** uses the base Python dependencies and a 216 KiB embedding bundle. The hosted demo computes scores and ranks from those vectors. It loads no model weights, uses no Torch runtime and makes no inference requests to external providers.
+
+## Findings at K=3
+
+| Fixture set | Edited text | TF-IDF | Evidence rubric | MiniLM |
+| --- | --- | ---: | ---: | ---: |
+| Supplied pilot | Paraphrase | 3/8 | 1/8 | 3/8 |
+| Expanded fixtures | Paraphrase | 9/36 | 0/36 | 9/36 |
+| Expanded fixtures | Reorder only | 0/36 | 0/36 | 8/36 |
+| All fixtures | Identical text | 0/44 | 0/44 | 0/44 |
+
+Each count is shortlist flips / valid paired trials. The pilot rubric's one flip occurred in a tied trial. All 12 expanded backend paraphrase trials had a tied cutoff under the rubric. The expanded fixtures are authored and use curated evidence language, limiting what rubric stability says about unfamiliar text. [Full results with control denominators and interpretation](RESULTS.md)
 
 ## Run locally on macOS
 
@@ -24,13 +44,13 @@ Open [the local app](http://127.0.0.1:8000). For frontend development, run `npm 
 1. Start on P1. Read its original and revised text, then follow the rank line across K=3. The comparison names both profiles that changed shortlist membership.
 2. Switch **Text change** to **Reorder only**. Compare the result with **Paraphrase**. Change K, choose another fixture pool or scoring method, and open the paired-trial table. **Flips only** narrows inspection. **Reset** returns to the pilot.
 3. Open **Missing evidence** and try each synthetic reply. Compare the criterion quotes and score intervals. **Reset reply** restores the starting evidence.
-4. Open **Method & limits** to inspect run settings and compare methods on shared valid pairs. The JSON and CSV buttons download the current run, including rows for the controls and exclusions.
+4. Open **Method & limits** to inspect run settings and compare methods on shared valid pairs. Each method shows flips on the same valid pairs, cutoff ties, and flips after tied trials are omitted. The JSON and CSV buttons download the current run, including rows for the controls and exclusions.
 
 ## Reproduce the evaluation
 
 ```sh
 python reference/pilot.py
-python -m candidate101 evaluate --out results-local
+python -m candidate101 evaluate --semantic --out results-local
 python -m pytest -q
 ```
 
@@ -42,17 +62,20 @@ TF-IDF uses default unigram tokenization and smoothed inverse document frequency
 
 The offline evidence scorer reads sentences with explicit role-specific action, topic and context cues. It has separate precedence rules for denial, assistance and personal action. Matching clauses keep their parent sentence as a literal quote. Competing positive and negative claims use a conservative lower bound and a conflict explanation. Weighted intervals use supported=1, partial=0.5, contradicted=0 and unknown=[0,1]. Weighted coverage is the sum of weights with a non-unknown status. The full ledger and labels are excluded from scorer input. Expanded reference relevance requires three supported criteria and no contradiction, with unresolved profiles carrying null labels. Precision@K and recall@K are emitted only for fully labelled pools.
 
-### Optional local semantic model
+### Regenerate the MiniLM embeddings
 
-Use a clean Python 3.11 environment for the extended lock. The following command explicitly downloads the pinned MiniLM snapshot. Subsequent inference reads local files on CPU.
+The checked-in bundle contains 155 normalized float32 vectors for the registered role queries and all distinct original, paraphrase, reorder and removal texts. `candidate101/data/minilm.json` records the pinned model revision, tokenizer truncation, pooling, generator dependency versions, fixture SHA-256 and vector SHA-256. Startup and API checks verify that the vectors are finite, normalized and cover the complete fixed fixture before the method is advertised. Per-run exports identify the vector source and provenance.
+
+Regeneration requires a separate Python 3.11 environment with the extended lock and is the only operation here that needs to download the model.
 
 ```sh
 python -m pip install -r requirements-semantic.txt
 python -m candidate101 download-model
+python -m candidate101 precompute-embeddings
 python -m candidate101 evaluate --semantic --out results-semantic
 ```
 
-The adapter uses mean pooling, 256-token truncation, L2 normalization and cosine. Embeddings are cached in-process by text and pinned revision. A missing library, manifest mismatch or incomplete snapshot appears in **Method & limits**. Set `C101_MODEL_DIR` to point to an installed snapshot and restart the API to make the method selectable.
+Set `C101_MODEL_DIR` to reuse an existing model snapshot. The generator runs the pinned MiniLM snapshot on CPU with mean pooling, 256-token truncation and L2 normalization. The API uses the normalized vectors' dot product to calculate cosine. It cannot score arbitrary text with the precomputed bundle. The app remains a synthetic benchmark with bounded inputs. [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
 ### Optional structured LLM evaluator
 
@@ -67,6 +90,7 @@ The adapter uses the Responses API with strict structured output and a 20-second
 ## API, storage and deployment
 
 - `GET /api/health`, `GET /api/roles`, `GET /api/methods` and `GET /api/default` report health, the bounded case inventory and the startup benchmark.
+- `GET /api/compare?role=pilot&k=3&kind=paraphrase` returns shared pair IDs and per-method flip and cutoff tie counts.
 - `POST /api/runs` accepts `{"role":"pilot","method":"tfidf","k":3}`. `GET /api/runs/{id}` and `GET /api/runs/{id}/export?format=json|csv` return the stored results. The OpenAPI explorer is at `/docs`.
 - `POST /api/clarify` accepts `{"reply":null}` for baseline or one of `owned`, `teammate`, `unsure`. Replies are case-scoped and never written into the benchmark database.
 - SQLite defaults to `.candidate101/runs.sqlite3`. SQLAlchemy also accepts a `DATABASE_URL` such as `postgresql+psycopg://user:password@host/database`. IDs derive from result content, and creation timestamps live in a separate database column. One row is written per distinct record. Supply a persistent filesystem or a PostgreSQL database for retention.
@@ -96,4 +120,4 @@ See [TESTING.md](TESTING.md) for verification commands and [screenshots](screens
 
 ### Render reviewer demo
 
-The included Render Blueprint defines a free Docker web service with the API health endpoint. Connect this repository to a Render workspace and create a Blueprint from `render.yaml`. The demo keeps SQLite on the service filesystem, so saved runs are recreated after a restart or redeploy. The benchmark can reproduce them from the same fixture settings. Free services may take time to wake after inactivity. [Render free service limits](https://render.com/docs/free)
+The included Render Blueprint defines a free Docker web service with the API health endpoint. Connect this repository to a Render workspace and create a Blueprint from `render.yaml`. The [public demo](https://candidate101.onrender.com/) keeps SQLite on the service filesystem, so saved runs are recreated after a restart or redeploy. The benchmark can reproduce them from the same fixture settings. Free services may take time to wake after inactivity. [Render free service limits](https://render.com/docs/free)

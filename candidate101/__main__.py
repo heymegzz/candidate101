@@ -3,9 +3,9 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 
-from .benchmark import KINDS, ROLES, metrics, run
+from .benchmark import KINDS, ROLES, pair_comparison, run
 from .exports import csv_export
-from .optional import download, semantic_reason
+from .optional import download, precompute, semantic_reason
 
 
 def write_run(path, result):
@@ -18,13 +18,7 @@ def shared_metrics(records):
     report = {}
     for role in sorted({r["role"] for r in records}):
         cases = [r for r in records if r["role"] == role]
-        report[role] = {}
-        for kind in KINDS:
-            maps = {r["method"]: {row["id"]: row for row in r["rows"]
-                                  if row["kind"] == kind and row["status"] == "valid"} for r in cases}
-            shared = set.intersection(*(set(rows) for rows in maps.values()))
-            report[role][kind] = {method: metrics([rows[key] for key in sorted(shared)])
-                                  for method, rows in maps.items()}
+        report[role] = {kind: pair_comparison(cases, kind)[1] for kind in KINDS}
     return report
 
 
@@ -35,6 +29,7 @@ def main():
     local.add_argument("--out", type=Path, default=Path("results"))
     local.add_argument("--semantic", action="store_true")
     sub.add_parser("download-model")
+    sub.add_parser("precompute-embeddings")
     llm = sub.add_parser("llm")
     llm.add_argument("--role", choices=ROLES, required=True)
     llm.add_argument("--k", type=int, default=3)
@@ -43,6 +38,9 @@ def main():
     args = parser.parse_args()
     if args.command == "download-model":
         download()
+        return
+    if args.command == "precompute-embeddings":
+        precompute()
         return
     args.out.mkdir(parents=True, exist_ok=True)
     if args.command == "llm":

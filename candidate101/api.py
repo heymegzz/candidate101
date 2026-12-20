@@ -1,18 +1,19 @@
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Path as PathParam
+from fastapi import FastAPI, HTTPException, Path as PathParam, Query
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from .benchmark import ROLES, VERSION, methods, run
+from .benchmark import ROLES, VERSION, methods, pair_comparison, run
 from .clarify import clarify
 from .exports import csv_export
 from .storage import database, load, save
 
+Transformation = Literal["paraphrase", "reorder", "identical", "removal"]
 RoleId = Literal["pilot", "search", "backend", "analytics"]
 MethodId = Literal["tfidf", "evidence", "semantic", "llm"]
 
@@ -61,6 +62,22 @@ def create_app(url=None):
     @app.get("/api/default")
     def default():
         return app.state.default
+
+    @app.get("/api/compare")
+    def compare(role: RoleId, k: Annotated[int, Query(ge=1, le=11)], kind: Transformation):
+        if k >= len(ROLES[role]["profiles"]):
+            raise HTTPException(422, "K must be smaller than the fixture pool.")
+        enabled = [item for item in methods() if item["available"]]
+        try:
+            records = [compute(role, item["id"], k) for item in enabled]
+        except (OSError, ValueError, RuntimeError):
+            raise HTTPException(503, "A scoring method could not complete the comparison.") from None
+        shared, summary = pair_comparison(records, kind)
+        return dict(role=role, k=k, kind=kind, pair_ids=shared,
+                    rows=[dict(method=item["id"], **summary[item["id"]],
+                               all_valid=record["metrics"][kind]["valid"],
+                               cutoff_ties=summary[item["id"]]["valid"]-summary[item["id"]]["untied"])
+                          for item, record in zip(enabled, records)])
 
     @app.post("/api/runs")
     def create(request: RunRequest):
