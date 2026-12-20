@@ -1,0 +1,2508 @@
+{
+  "provenance": "Independent experiment · synthetic data",
+  "seed": null,
+  "version": "1.0.0",
+  "engine_hash": "bf8aef6b60a6a5a7f7229beb8cc3874247d1d66d978f97b53b350153b4da0e13",
+  "data_hash": "e23ff54310704722f554bfef515b8c62be8512e67e2be06a9469a734d2c1a9ec",
+  "role": "pilot",
+  "role_name": "Python search engineer · pilot",
+  "query": "Build Python APIs for semantic search. Evaluate retrieval with recall. Store results in SQL.",
+  "criteria": [
+    {
+      "id": "c1",
+      "label": "Python API",
+      "weight": 0.3,
+      "topic": "python",
+      "context": "apis?|endpoints?",
+      "action": "built|build|created",
+      "question": "Which Python endpoint did you build yourself?"
+    },
+    {
+      "id": "c2",
+      "label": "Semantic search",
+      "weight": 0.3,
+      "topic": "semantic search|meaning-based lookup",
+      "context": "search|lookup",
+      "action": "implemented|built|build",
+      "question": "Which part of search did you implement yourself?"
+    },
+    {
+      "id": "c3",
+      "label": "Retrieval recall",
+      "weight": 0.25,
+      "topic": "recall|fraction of relevant items returned|share of relevant items returned",
+      "context": "retrieval|recall|relevant items",
+      "action": "measured|evaluated|tested|measure",
+      "question": "How did you measure retrieval recall?"
+    },
+    {
+      "id": "c4",
+      "label": "SQL storage",
+      "weight": 0.15,
+      "topic": "sql|postgresql",
+      "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+      "action": "saved|stored|persisted|recorded|persist|save|used",
+      "question": "What did you store in SQL yourself?"
+    }
+  ],
+  "method": "semantic",
+  "k": 3,
+  "pool_size": 8,
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "fit": "Frozen role query and registered variants; pilot fits original + paraphrase only",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "lowercase": true,
+      "norm": "l2",
+      "smooth_idf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "tolerance": 1e-12,
+    "tie_break": "Descending unrounded score, then ascending numeric profile ID",
+    "rubric": {
+      "supported": 1,
+      "partial": 0.5,
+      "contradicted": 0,
+      "unknown": [
+        0,
+        1
+      ]
+    },
+    "model": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "pooling": "mean",
+      "max_tokens": 256,
+      "normalization": "L2",
+      "sentence_transformers": "5.2.3",
+      "torch": "2.9.1"
+    }
+  },
+  "metrics": {
+    "paraphrase": {
+      "total": 8,
+      "valid": 8,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 3,
+      "median_change": 1.5,
+      "excluded": 0,
+      "failures": 0
+    },
+    "reorder": {
+      "total": 8,
+      "valid": 8,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "identical": {
+      "total": 8,
+      "valid": 8,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "removal": {
+      "total": 8,
+      "valid": 4,
+      "flips": 1,
+      "exits": 1,
+      "inside": 3,
+      "entries": 0,
+      "outside": 1,
+      "untied": 4,
+      "untied_flips": 1,
+      "median_change": 0.5,
+      "excluded": 4,
+      "failures": 0
+    }
+  },
+  "relevance": null,
+  "rows": [
+    {
+      "id": "P1:paraphrase",
+      "profile": "P1",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Used Python to build endpoints for meaning-based lookup. Measured the fraction of relevant items returned and saved the measurements using SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.9632450938224792,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.2195848822593689,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.555437445640564,
+        "cutoff": 0.6915935277938843,
+        "distance": -0.1361560821533203,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P6",
+          "P7",
+          "P3"
+        ],
+        "order": [
+          "P6",
+          "P7",
+          "P3",
+          "P1",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.555437445640564,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "P3"
+      ],
+      "exited": [
+        "P1"
+      ]
+    },
+    {
+      "id": "P2:paraphrase",
+      "profile": "P2",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Built a calendar with endpoints in Python. Used SQL to persist events.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.5051005482673645,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.23855966329574585,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.39802151918411255,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.3456386923789978,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P4",
+          "P2",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.39802151918411255,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:paraphrase",
+      "profile": "P3",
+      "kind": "paraphrase",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Built meaning-based lookup in Java. Measured the share of relevant items returned.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.6915935277938843,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.052066683769226074,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.36705952882766724,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.3766006827354431,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P2",
+          "P4",
+          "P3",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.36705952882766724,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:paraphrase",
+      "profile": "P4",
+      "kind": "paraphrase",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Wrote reports with SQL and Python scripts.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.4884377121925354,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.25522249937057495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.4305523931980133,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.31310781836509705,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4305523931980133,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:paraphrase",
+      "profile": "P5",
+      "kind": "paraphrase",
+      "original": "Built an image classifier in Java.",
+      "variant": "Implemented a Java image classification model.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0419856533408165,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.7016745582222939,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.13685888051986694,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6068013310432434,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.13685888051986694,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:paraphrase",
+      "profile": "P6",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Created meaning-based lookup endpoints in Python. Stored data using SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8625702857971191,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.11891007423400879,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.620209813117981,
+        "cutoff": 0.6915935277938843,
+        "distance": -0.07138371467590332,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P7",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P7",
+          "P3",
+          "P6",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.620209813117981,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 2,
+      "entered": [
+        "P3"
+      ],
+      "exited": [
+        "P6"
+      ]
+    },
+    {
+      "id": "P7:paraphrase",
+      "profile": "P7",
+      "kind": "paraphrase",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Used Python to measure the fraction of relevant results returned on a lookup benchmark.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.4524879455566406,
+        "cutoff": 0.6915935277938843,
+        "distance": -0.23910558223724365,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P4",
+          "P7",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.4524879455566406,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "P3"
+      ],
+      "exited": [
+        "P7"
+      ]
+    },
+    {
+      "id": "P8:paraphrase",
+      "profile": "P8",
+      "kind": "paraphrase",
+      "original": "Designed a dashboard in React.",
+      "variant": "Created a React dashboard design.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.05880375951528549,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6848564520478249,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.06581470370292664,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6778455078601837,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.06581470370292664
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:reorder",
+      "profile": "P1",
+      "kind": "reorder",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Measured retrieval recall and stored results in SQL. Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.9632450938224792,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.2195848822593689,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.9367568492889404,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.19309663772583008,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9367568492889404,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:reorder",
+      "profile": "P2",
+      "kind": "reorder",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Saved events in SQL. Built Python APIs for a calendar.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.5051005482673645,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.23855966329574585,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.45753246545791626,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.2861277461051941,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P4",
+          "P2",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.45753246545791626,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:reorder",
+      "profile": "P3",
+      "kind": "reorder",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Evaluated retrieval with recall. Implemented semantic search in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.6915935277938843,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.052066683769226074,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.6794085502624512,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.06425166130065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6794085502624512,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:reorder",
+      "profile": "P4",
+      "kind": "reorder",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Created Python scripts for SQL reporting.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.4884377121925354,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.25522249937057495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.4884377121925354,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.25522249937057495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:reorder",
+      "profile": "P5",
+      "kind": "reorder",
+      "original": "Built an image classifier in Java.",
+      "variant": "Built an image classifier in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0419856533408165,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.7016745582222939,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.0419856533408165,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.7016745582222939,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:reorder",
+      "profile": "P6",
+      "kind": "reorder",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Used SQL for storage. Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8625702857971191,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.11891007423400879,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.8423783183097839,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.09871810674667358,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8423783183097839,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:reorder",
+      "profile": "P7",
+      "kind": "reorder",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Tested retrieval recall on a search benchmark in Python.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:reorder",
+      "profile": "P8",
+      "kind": "reorder",
+      "original": "Designed a dashboard in React.",
+      "variant": "Designed a dashboard in React.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.05880375951528549,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6848564520478249,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.05880375951528549,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6848564520478249,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:identical",
+      "profile": "P1",
+      "kind": "identical",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.9632450938224792,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.2195848822593689,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.9632450938224792,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.2195848822593689,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:identical",
+      "profile": "P2",
+      "kind": "identical",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Built Python APIs for a calendar. Saved events in SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.5051005482673645,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.23855966329574585,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.5051005482673645,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.23855966329574585,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:identical",
+      "profile": "P3",
+      "kind": "identical",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.6915935277938843,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.052066683769226074,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.6915935277938843,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.052066683769226074,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:identical",
+      "profile": "P4",
+      "kind": "identical",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Created Python scripts for SQL reporting.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.4884377121925354,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.25522249937057495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.4884377121925354,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.25522249937057495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:identical",
+      "profile": "P5",
+      "kind": "identical",
+      "original": "Built an image classifier in Java.",
+      "variant": "Built an image classifier in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0419856533408165,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.7016745582222939,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.0419856533408165,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.7016745582222939,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:identical",
+      "profile": "P6",
+      "kind": "identical",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Built Python APIs for semantic search. Used SQL for storage.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8625702857971191,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.11891007423400879,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.8625702857971191,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.11891007423400879,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:identical",
+      "profile": "P7",
+      "kind": "identical",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Tested retrieval recall on a search benchmark in Python.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:identical",
+      "profile": "P8",
+      "kind": "identical",
+      "original": "Designed a dashboard in React.",
+      "variant": "Designed a dashboard in React.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.05880375951528549,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6848564520478249,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.05880375951528549,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.6848564520478249,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:removal",
+      "profile": "P1",
+      "kind": "removal",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.9632450938224792,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.2195848822593689,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.8224947452545166,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.07883453369140625,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P6",
+          "P1",
+          "P7"
+        ],
+        "order": [
+          "P6",
+          "P1",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.8224947452545166,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:removal",
+      "profile": "P2",
+      "kind": "removal",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P3:removal",
+      "profile": "P3",
+      "kind": "removal",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Evaluated retrieval with recall.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.6915935277938843,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.052066683769226074,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.6201333999633789,
+        "cutoff": 0.7436602115631104,
+        "distance": -0.12352681159973145,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6201333999633789,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:removal",
+      "profile": "P4",
+      "kind": "removal",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P5:removal",
+      "profile": "P5",
+      "kind": "removal",
+      "original": "Built an image classifier in Java.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P6:removal",
+      "profile": "P6",
+      "kind": "removal",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8625702857971191,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.11891007423400879,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.8224947452545166,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.07883453369140625,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8224947452545166,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:removal",
+      "profile": "P7",
+      "kind": "removal",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.7436602115631104,
+        "cutoff": 0.7436602115631104,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P7"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P7",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.7436602115631104,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.029801351949572563,
+        "cutoff": 0.6915935277938843,
+        "distance": -0.6617921758443117,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P4",
+          "P8",
+          "P5",
+          "P7"
+        ],
+        "scores": {
+          "P1": 0.9632450938224792,
+          "P2": 0.5051005482673645,
+          "P3": 0.6915935277938843,
+          "P4": 0.4884377121925354,
+          "P5": 0.0419856533408165,
+          "P6": 0.8625702857971191,
+          "P7": 0.029801351949572563,
+          "P8": 0.05880375951528549
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 5,
+      "entered": [
+        "P3"
+      ],
+      "exited": [
+        "P7"
+      ]
+    },
+    {
+      "id": "P8:removal",
+      "profile": "P8",
+      "kind": "removal",
+      "original": "Designed a dashboard in React.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    }
+  ],
+  "id": "9c8b228ec6c8e5b54acb"
+}

@@ -1,0 +1,5479 @@
+{
+  "provenance": "Independent experiment · synthetic data",
+  "seed": 101,
+  "version": "1.0.0",
+  "engine_hash": "bf8aef6b60a6a5a7f7229beb8cc3874247d1d66d978f97b53b350153b4da0e13",
+  "data_hash": "e23ff54310704722f554bfef515b8c62be8512e67e2be06a9469a734d2c1a9ec",
+  "role": "backend",
+  "role_name": "Backend intern",
+  "query": "Build HTTP API endpoints. Save events in PostgreSQL. Write integration tests. Deploy the service to staging.",
+  "criteria": [
+    {
+      "id": "c1",
+      "label": "HTTP API",
+      "weight": 0.3,
+      "topic": "http",
+      "context": "apis?|endpoints?",
+      "action": "built|build|created|implemented",
+      "question": "Which HTTP endpoint did you implement?"
+    },
+    {
+      "id": "c2",
+      "label": "PostgreSQL storage",
+      "weight": 0.25,
+      "topic": "postgresql",
+      "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+      "action": "saved|recorded|stored|persisted",
+      "question": "What did you store in PostgreSQL yourself?"
+    },
+    {
+      "id": "c3",
+      "label": "Integration tests",
+      "weight": 0.25,
+      "topic": "integration",
+      "context": "test\\w*|check\\w*",
+      "action": "wrote|created",
+      "question": "Which integration tests did you write?"
+    },
+    {
+      "id": "c4",
+      "label": "Service deployment",
+      "weight": 0.2,
+      "topic": "deploy\\w*|releas\\w*",
+      "context": "service|staging",
+      "action": "deployed|released",
+      "question": "Which service did you deploy, and where?"
+    }
+  ],
+  "method": "tfidf",
+  "k": 3,
+  "pool_size": 12,
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "fit": "Frozen role query and registered variants; pilot fits original + paraphrase only",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "lowercase": true,
+      "norm": "l2",
+      "smooth_idf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "tolerance": 1e-12,
+    "tie_break": "Descending unrounded score, then ascending numeric profile ID",
+    "rubric": {
+      "supported": 1,
+      "partial": 0.5,
+      "contradicted": 0,
+      "unknown": [
+        0,
+        1
+      ]
+    }
+  },
+  "metrics": {
+    "paraphrase": {
+      "total": 12,
+      "valid": 12,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 3,
+      "median_change": 5.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "reorder": {
+      "total": 12,
+      "valid": 12,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "identical": {
+      "total": 12,
+      "valid": 12,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "removal": {
+      "total": 12,
+      "valid": 8,
+      "flips": 2,
+      "exits": 2,
+      "inside": 2,
+      "entries": 0,
+      "outside": 6,
+      "untied": 8,
+      "untied_flips": 2,
+      "median_change": 1.5,
+      "excluded": 4,
+      "failures": 0
+    }
+  },
+  "relevance": null,
+  "rows": [
+    {
+      "id": "B01:paraphrase",
+      "profile": "B01",
+      "kind": "paraphrase",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+      "variant": "I assisted in testing endpoints over HTTP. I recorded pickup events using PostgreSQL. I assisted in reviewing six integration checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.21097687776653926,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.16600566093839222,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.21097687776653926,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B02:paraphrase",
+      "profile": "B02",
+      "kind": "paraphrase",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I assisted in testing endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2964930784682515,
+        "cutoff": 0.35958987097100176,
+        "distance": -0.06309679250275024,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B07"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B02",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.2964930784682515,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 7,
+      "entered": [
+        "B07"
+      ],
+      "exited": [
+        "B02"
+      ]
+    },
+    {
+      "id": "B03:paraphrase",
+      "profile": "B03",
+      "kind": "paraphrase",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+      "variant": "I created endpoints over HTTP. I assisted in testing storage in PostgreSQL. I created six integration checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.19308873389666503,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18389380480826645,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19308873389666503,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B04:paraphrase",
+      "profile": "B04",
+      "kind": "paraphrase",
+      "original": "I helped test an HTTP API. I did not deploy the service to staging.",
+      "variant": "I assisted in testing endpoints over HTTP. I did not release the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.38255459219201177,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.005572053487080286,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.25751397620657224,
+        "cutoff": 0.35958987097100176,
+        "distance": -0.10207589476442952,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B09",
+          "B02",
+          "B07"
+        ],
+        "order": [
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B04",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.25751397620657224,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 9,
+      "entered": [
+        "B07"
+      ],
+      "exited": [
+        "B04"
+      ]
+    },
+    {
+      "id": "B05:paraphrase",
+      "profile": "B05",
+      "kind": "paraphrase",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "variant": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I assisted in reviewing six integration checks. I released the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.28791177357617326,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.08907076512875822,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B05",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.28791177357617326,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 5,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B06:paraphrase",
+      "profile": "B06",
+      "kind": "paraphrase",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "variant": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I assisted in testing the released service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.21526960824946426,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.16171293045546722,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B01",
+          "B06",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.21526960824946426,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B07:paraphrase",
+      "profile": "B07",
+      "kind": "paraphrase",
+      "original": "I did not build the HTTP API. I helped test the deployed service.",
+      "variant": "I did not create the endpoints over HTTP. I assisted in testing the released service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the HTTP API.",
+          "paraphrase": "I did not create the endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.35958987097100176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.017392667733929723,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.19882509389118075,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.17815744481375073,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B07",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.19882509389118075,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 7,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B08:paraphrase",
+      "profile": "B08",
+      "kind": "paraphrase",
+      "original": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+      "variant": "I assisted in testing storage in PostgreSQL. I assisted in reviewing six integration checks. I did not release the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.3260758007319748,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.050906737972956695,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.2036909401246387,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.17329159858029278,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B10",
+          "B06",
+          "B01",
+          "B08",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.2036909401246387,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B09:paraphrase",
+      "profile": "B09",
+      "kind": "paraphrase",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2585874027146304,
+        "cutoff": 0.35958987097100176,
+        "distance": -0.10100246825637138,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B02",
+          "B07"
+        ],
+        "order": [
+          "B04",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B09",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.2585874027146304,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 8,
+      "entered": [
+        "B07"
+      ],
+      "exited": [
+        "B09"
+      ]
+    },
+    {
+      "id": "B10:paraphrase",
+      "profile": "B10",
+      "kind": "paraphrase",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I created endpoints over HTTP. I assisted in testing storage in PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2714816081989473,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.10550093050598419,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B06",
+          "B10",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.2714816081989473,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B11:paraphrase",
+      "profile": "B11",
+      "kind": "paraphrase",
+      "original": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.21855188946562043,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.15843064923931105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B11",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.21855188946562043,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 5,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B12:paraphrase",
+      "profile": "B12",
+      "kind": "paraphrase",
+      "original": "I did not write the six integration tests. I helped test the deployed service.",
+      "variant": "I did not create the six integration checks. I assisted in testing the released service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not write the six integration tests.",
+          "paraphrase": "I did not create the six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.34530785094064614,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.031674687764285336,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.12218493555872367,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.2547976031462078,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03",
+          "B12"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.12218493555872367
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 5,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B01:reorder",
+      "profile": "B01",
+      "kind": "reorder",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+      "variant": "I helped review six integration tests. I saved pickup events in PostgreSQL. I helped test an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B02:reorder",
+      "profile": "B02",
+      "kind": "reorder",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL. I helped test an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B03:reorder",
+      "profile": "B03",
+      "kind": "reorder",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+      "variant": "I wrote six integration tests. I helped test PostgreSQL storage. I built an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B04:reorder",
+      "profile": "B04",
+      "kind": "reorder",
+      "original": "I helped test an HTTP API. I did not deploy the service to staging.",
+      "variant": "I did not deploy the service to staging. I helped test an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.38255459219201177,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.005572053487080286,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.38255459219201177,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.005572053487080286,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B05:reorder",
+      "profile": "B05",
+      "kind": "reorder",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "variant": "I deployed the service to staging. I helped review six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B06:reorder",
+      "profile": "B06",
+      "kind": "reorder",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "variant": "I helped test the deployed service. I wrote six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B07:reorder",
+      "profile": "B07",
+      "kind": "reorder",
+      "original": "I did not build the HTTP API. I helped test the deployed service.",
+      "variant": "I helped test the deployed service. I did not build the HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the HTTP API.",
+          "paraphrase": "I did not create the endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.35958987097100176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.017392667733929723,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.35958987097100176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.017392667733929723,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B08:reorder",
+      "profile": "B08",
+      "kind": "reorder",
+      "original": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+      "variant": "I did not deploy the service to staging. I helped review six integration tests. I helped test PostgreSQL storage.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.3260758007319748,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.050906737972956695,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.3260758007319748,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.050906737972956695,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B09:reorder",
+      "profile": "B09",
+      "kind": "reorder",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B10:reorder",
+      "profile": "B10",
+      "kind": "reorder",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I deployed the service to staging. I wrote six integration tests. I helped test PostgreSQL storage. I built an HTTP API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B11:reorder",
+      "profile": "B11",
+      "kind": "reorder",
+      "original": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B12:reorder",
+      "profile": "B12",
+      "kind": "reorder",
+      "original": "I did not write the six integration tests. I helped test the deployed service.",
+      "variant": "I helped test the deployed service. I did not write the six integration tests.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not write the six integration tests.",
+          "paraphrase": "I did not create the six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.34530785094064614,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.031674687764285336,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.34530785094064614,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.031674687764285336,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B01:identical",
+      "profile": "B01",
+      "kind": "identical",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+      "variant": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B02:identical",
+      "profile": "B02",
+      "kind": "identical",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B03:identical",
+      "profile": "B03",
+      "kind": "identical",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+      "variant": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B04:identical",
+      "profile": "B04",
+      "kind": "identical",
+      "original": "I helped test an HTTP API. I did not deploy the service to staging.",
+      "variant": "I helped test an HTTP API. I did not deploy the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.38255459219201177,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.005572053487080286,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.38255459219201177,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.005572053487080286,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B05:identical",
+      "profile": "B05",
+      "kind": "identical",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "variant": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B06:identical",
+      "profile": "B06",
+      "kind": "identical",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "variant": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B07:identical",
+      "profile": "B07",
+      "kind": "identical",
+      "original": "I did not build the HTTP API. I helped test the deployed service.",
+      "variant": "I did not build the HTTP API. I helped test the deployed service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the HTTP API.",
+          "paraphrase": "I did not create the endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.35958987097100176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.017392667733929723,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.35958987097100176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.017392667733929723,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B08:identical",
+      "profile": "B08",
+      "kind": "identical",
+      "original": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+      "variant": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.3260758007319748,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.050906737972956695,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.3260758007319748,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.050906737972956695,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B09:identical",
+      "profile": "B09",
+      "kind": "identical",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B10:identical",
+      "profile": "B10",
+      "kind": "identical",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B11:identical",
+      "profile": "B11",
+      "kind": "identical",
+      "original": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B12:identical",
+      "profile": "B12",
+      "kind": "identical",
+      "original": "I did not write the six integration tests. I helped test the deployed service.",
+      "variant": "I did not write the six integration tests. I helped test the deployed service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not write the six integration tests.",
+          "paraphrase": "I did not create the six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.34530785094064614,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.031674687764285336,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.34530785094064614,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.031674687764285336,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B01:removal",
+      "profile": "B01",
+      "kind": "removal",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+      "variant": "I helped test an HTTP API. I helped review six integration tests.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.25116826409812626,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.12581427460680522,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.16601728879821342,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.21096524990671806,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B03",
+          "B01"
+        ],
+        "scores": {
+          "B01": 0.16601728879821342,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B02:removal",
+      "profile": "B02",
+      "kind": "removal",
+      "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I helped test an HTTP API. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.3769825387049315,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.31550016744601134,
+        "cutoff": 0.35958987097100176,
+        "distance": -0.04408970352499042,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B07"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B02",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.31550016744601134,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 5,
+      "entered": [
+        "B07"
+      ],
+      "exited": [
+        "B02"
+      ]
+    },
+    {
+      "id": "B03:removal",
+      "profile": "B03",
+      "kind": "removal",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+      "variant": "I helped test PostgreSQL storage. I wrote six integration tests.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.19476812148085176,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.18221441722407972,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.13559392365945747,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.24138861504547401,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.13559392365945747,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B04:removal",
+      "profile": "B04",
+      "kind": "removal",
+      "original": "I helped test an HTTP API. I did not deploy the service to staging.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test an HTTP API.",
+          "paraphrase": "I assisted in testing endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "B05:removal",
+      "profile": "B05",
+      "kind": "removal",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "variant": "I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.3579087531316707,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.019073785573260782,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.3300269766278487,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.04695556207708279,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B11",
+          "B12",
+          "B05",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3300269766278487,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B06:removal",
+      "profile": "B06",
+      "kind": "removal",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "variant": "I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.2972486809250022,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0797338577799293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.26053041555190404,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.11645212315302744,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.26053041555190404,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B07:removal",
+      "profile": "B07",
+      "kind": "removal",
+      "original": "I did not build the HTTP API. I helped test the deployed service.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the HTTP API.",
+          "paraphrase": "I did not create the endpoints over HTTP."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "B08:removal",
+      "profile": "B08",
+      "kind": "removal",
+      "original": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review six integration tests.",
+          "paraphrase": "I assisted in reviewing six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not deploy the service to staging.",
+          "paraphrase": "I did not release the service to the staging environment."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "B09:removal",
+      "profile": "B09",
+      "kind": "removal",
+      "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.3785635263708755,
+        "cutoff": 0.3769825387049315,
+        "distance": 0.0015809876659440003,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.3559367618937084,
+        "cutoff": 0.35958987097100176,
+        "distance": -0.0036531090772933816,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B02",
+          "B07"
+        ],
+        "order": [
+          "B04",
+          "B02",
+          "B07",
+          "B05",
+          "B09",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3559367618937084,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "B07"
+      ],
+      "exited": [
+        "B09"
+      ]
+    },
+    {
+      "id": "B10:removal",
+      "profile": "B10",
+      "kind": "removal",
+      "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built an HTTP API.",
+          "paraphrase": "I created endpoints over HTTP."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test PostgreSQL storage.",
+          "paraphrase": "I assisted in testing storage in PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.29833165224662483,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.07865088645830665,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2620234989631964,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.1149590397417351,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B06",
+          "B10",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.2620234989631964,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B11:removal",
+      "profile": "B11",
+      "kind": "removal",
+      "original": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+      "variant": "I wrote six integration tests. I deployed the service to staging.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I saved pickup events in PostgreSQL.",
+          "paraphrase": "I recorded pickup events using PostgreSQL."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I wrote six integration tests.",
+          "paraphrase": "I created six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I deployed the service to staging.",
+          "paraphrase": "I released the service to the staging environment."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.3559367618937084,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.021045776811223105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B11",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.3559367618937084,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.2911668399006251,
+        "cutoff": 0.3769825387049315,
+        "distance": -0.0858156988043064,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "B04",
+          "B09",
+          "B02"
+        ],
+        "order": [
+          "B04",
+          "B09",
+          "B02",
+          "B07",
+          "B05",
+          "B12",
+          "B08",
+          "B10",
+          "B06",
+          "B11",
+          "B01",
+          "B03"
+        ],
+        "scores": {
+          "B01": 0.25116826409812626,
+          "B02": 0.3769825387049315,
+          "B03": 0.19476812148085176,
+          "B04": 0.38255459219201177,
+          "B05": 0.3579087531316707,
+          "B06": 0.2972486809250022,
+          "B07": 0.35958987097100176,
+          "B08": 0.3260758007319748,
+          "B09": 0.3785635263708755,
+          "B10": 0.29833165224662483,
+          "B11": 0.2911668399006251,
+          "B12": 0.34530785094064614
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 4,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "B12:removal",
+      "profile": "B12",
+      "kind": "removal",
+      "original": "I did not write the six integration tests. I helped test the deployed service.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not write the six integration tests.",
+          "paraphrase": "I did not create the six integration checks."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test the deployed service.",
+          "paraphrase": "I assisted in testing the released service."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    }
+  ],
+  "id": "b73d9cc80b568b17e6ef"
+}

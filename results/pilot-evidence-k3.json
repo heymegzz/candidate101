@@ -1,0 +1,5237 @@
+{
+  "provenance": "Independent experiment · synthetic data",
+  "seed": null,
+  "version": "1.0.0",
+  "engine_hash": "bf8aef6b60a6a5a7f7229beb8cc3874247d1d66d978f97b53b350153b4da0e13",
+  "data_hash": "e23ff54310704722f554bfef515b8c62be8512e67e2be06a9469a734d2c1a9ec",
+  "role": "pilot",
+  "role_name": "Python search engineer · pilot",
+  "query": "Build Python APIs for semantic search. Evaluate retrieval with recall. Store results in SQL.",
+  "criteria": [
+    {
+      "id": "c1",
+      "label": "Python API",
+      "weight": 0.3,
+      "topic": "python",
+      "context": "apis?|endpoints?",
+      "action": "built|build|created",
+      "question": "Which Python endpoint did you build yourself?"
+    },
+    {
+      "id": "c2",
+      "label": "Semantic search",
+      "weight": 0.3,
+      "topic": "semantic search|meaning-based lookup",
+      "context": "search|lookup",
+      "action": "implemented|built|build",
+      "question": "Which part of search did you implement yourself?"
+    },
+    {
+      "id": "c3",
+      "label": "Retrieval recall",
+      "weight": 0.25,
+      "topic": "recall|fraction of relevant items returned|share of relevant items returned",
+      "context": "retrieval|recall|relevant items",
+      "action": "measured|evaluated|tested|measure",
+      "question": "How did you measure retrieval recall?"
+    },
+    {
+      "id": "c4",
+      "label": "SQL storage",
+      "weight": 0.15,
+      "topic": "sql|postgresql",
+      "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+      "action": "saved|stored|persisted|recorded|persist|save|used",
+      "question": "What did you store in SQL yourself?"
+    }
+  ],
+  "method": "evidence",
+  "k": 3,
+  "pool_size": 8,
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "fit": "Frozen role query and registered variants; pilot fits original + paraphrase only",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "lowercase": true,
+      "norm": "l2",
+      "smooth_idf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "tolerance": 1e-12,
+    "tie_break": "Descending unrounded score, then ascending numeric profile ID",
+    "rubric": {
+      "supported": 1,
+      "partial": 0.5,
+      "contradicted": 0,
+      "unknown": [
+        0,
+        1
+      ]
+    }
+  },
+  "metrics": {
+    "paraphrase": {
+      "total": 8,
+      "valid": 8,
+      "flips": 1,
+      "exits": 1,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 7,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "reorder": {
+      "total": 8,
+      "valid": 8,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "identical": {
+      "total": 8,
+      "valid": 8,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "removal": {
+      "total": 8,
+      "valid": 4,
+      "flips": 1,
+      "exits": 1,
+      "inside": 3,
+      "entries": 0,
+      "outside": 1,
+      "untied": 4,
+      "untied_flips": 1,
+      "median_change": 1.0,
+      "excluded": 4,
+      "failures": 0
+    }
+  },
+  "relevance": null,
+  "rows": [
+    {
+      "id": "P1:paraphrase",
+      "profile": "P1",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Used Python to build endpoints for meaning-based lookup. Measured the fraction of relevant items returned and saved the measurements using SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Used Python to build endpoints for meaning-based lookup."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Used Python to build endpoints for meaning-based lookup."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured the fraction of relevant items returned and saved the measurements using SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured the fraction of relevant items returned and saved the measurements using SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:paraphrase",
+      "profile": "P2",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Built a calendar with endpoints in Python. Used SQL to persist events.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for a calendar."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Saved events in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built a calendar with endpoints in Python."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL to persist events."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:paraphrase",
+      "profile": "P3",
+      "kind": "paraphrase",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Built meaning-based lookup in Java. Measured the share of relevant items returned.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built meaning-based lookup in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured the share of relevant items returned."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:paraphrase",
+      "profile": "P4",
+      "kind": "paraphrase",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Wrote reports with SQL and Python scripts.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:paraphrase",
+      "profile": "P5",
+      "kind": "paraphrase",
+      "original": "Built an image classifier in Java.",
+      "variant": "Implemented a Java image classification model.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:paraphrase",
+      "profile": "P6",
+      "kind": "paraphrase",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Created meaning-based lookup endpoints in Python. Stored data using SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.44999999999999996,
+        "distance": 0.0,
+        "inside": false,
+        "tie": true,
+        "shortlist": [
+          "P1",
+          "P3",
+          "P2"
+        ],
+        "order": [
+          "P1",
+          "P3",
+          "P2",
+          "P6",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.44999999999999996,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Created meaning-based lookup endpoints in Python."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Stored data using SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": true,
+      "rank_change": 2,
+      "entered": [
+        "P2"
+      ],
+      "exited": [
+        "P6"
+      ]
+    },
+    {
+      "id": "P7:paraphrase",
+      "profile": "P7",
+      "kind": "paraphrase",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Used Python to measure the fraction of relevant results returned on a lookup benchmark.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P4",
+          "P5",
+          "P7",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.0,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:paraphrase",
+      "profile": "P8",
+      "kind": "paraphrase",
+      "original": "Designed a dashboard in React.",
+      "variant": "Created a React dashboard design.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:reorder",
+      "profile": "P1",
+      "kind": "reorder",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Measured retrieval recall and stored results in SQL. Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:reorder",
+      "profile": "P2",
+      "kind": "reorder",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Saved events in SQL. Built Python APIs for a calendar.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for a calendar."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Saved events in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for a calendar."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Saved events in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:reorder",
+      "profile": "P3",
+      "kind": "reorder",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Evaluated retrieval with recall. Implemented semantic search in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:reorder",
+      "profile": "P4",
+      "kind": "reorder",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Created Python scripts for SQL reporting.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:reorder",
+      "profile": "P5",
+      "kind": "reorder",
+      "original": "Built an image classifier in Java.",
+      "variant": "Built an image classifier in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:reorder",
+      "profile": "P6",
+      "kind": "reorder",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Used SQL for storage. Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:reorder",
+      "profile": "P7",
+      "kind": "reorder",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Tested retrieval recall on a search benchmark in Python.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:reorder",
+      "profile": "P8",
+      "kind": "reorder",
+      "original": "Designed a dashboard in React.",
+      "variant": "Designed a dashboard in React.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:identical",
+      "profile": "P1",
+      "kind": "identical",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:identical",
+      "profile": "P2",
+      "kind": "identical",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": "Built Python APIs for a calendar. Saved events in SQL.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for a calendar."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Saved events in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.44999999999999996,
+        "cutoff": 0.55,
+        "distance": -0.10000000000000009,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.44999999999999996,
+          "upper": 1.0,
+          "coverage": 0.44999999999999996,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for a calendar."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Saved events in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P3:identical",
+      "profile": "P3",
+      "kind": "identical",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P4:identical",
+      "profile": "P4",
+      "kind": "identical",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": "Created Python scripts for SQL reporting.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P5:identical",
+      "profile": "P5",
+      "kind": "identical",
+      "original": "Built an image classifier in Java.",
+      "variant": "Built an image classifier in Java.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P6:identical",
+      "profile": "P6",
+      "kind": "identical",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Built Python APIs for semantic search. Used SQL for storage.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:identical",
+      "profile": "P7",
+      "kind": "identical",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "Tested retrieval recall on a search benchmark in Python.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:identical",
+      "profile": "P8",
+      "kind": "identical",
+      "original": "Designed a dashboard in React.",
+      "variant": "Designed a dashboard in React.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P1:removal",
+      "profile": "P1",
+      "kind": "removal",
+      "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+      "variant": "Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 1.0,
+        "cutoff": 0.55,
+        "distance": 0.44999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "coverage": 1.0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Measured retrieval recall and stored results in SQL."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.6,
+        "cutoff": 0.55,
+        "distance": 0.04999999999999993,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P6",
+          "P1",
+          "P3"
+        ],
+        "order": [
+          "P6",
+          "P1",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 0.6,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.6,
+          "upper": 1.0,
+          "coverage": 0.6,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P2:removal",
+      "profile": "P2",
+      "kind": "removal",
+      "original": "Built Python APIs for a calendar. Saved events in SQL.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P3:removal",
+      "profile": "P3",
+      "kind": "removal",
+      "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+      "variant": "Evaluated retrieval with recall.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.55,
+        "cutoff": 0.55,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.55,
+          "upper": 1.0,
+          "coverage": 0.55,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Implemented semantic search in Java."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.25,
+        "cutoff": 0.44999999999999996,
+        "distance": -0.19999999999999996,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P2"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P2",
+          "P3",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.25,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Evaluated retrieval with recall."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": true,
+      "rank_change": 1,
+      "entered": [
+        "P2"
+      ],
+      "exited": [
+        "P3"
+      ]
+    },
+    {
+      "id": "P4:removal",
+      "profile": "P4",
+      "kind": "removal",
+      "original": "Created Python scripts for SQL reporting.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P5:removal",
+      "profile": "P5",
+      "kind": "removal",
+      "original": "Built an image classifier in Java.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "P6:removal",
+      "profile": "P6",
+      "kind": "removal",
+      "original": "Built Python APIs for semantic search. Used SQL for storage.",
+      "variant": "Built Python APIs for semantic search.",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.75,
+        "cutoff": 0.55,
+        "distance": 0.19999999999999996,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "coverage": 0.75,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "supported",
+              "quotes": [
+                "Used SQL for storage."
+              ],
+              "lower": 0.15,
+              "upper": 0.15,
+              "explanation": "The text states a personal action that matches the criterion."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.6,
+        "cutoff": 0.55,
+        "distance": 0.04999999999999993,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.6,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.6,
+          "upper": 1.0,
+          "coverage": 0.6,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "supported",
+              "quotes": [
+                "Built Python APIs for semantic search."
+              ],
+              "lower": 0.3,
+              "upper": 0.3,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P7:removal",
+      "profile": "P7",
+      "kind": "removal",
+      "original": "Tested retrieval recall on a search benchmark in Python.",
+      "variant": "",
+      "review": "provisional",
+      "facts": [],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.25,
+        "cutoff": 0.55,
+        "distance": -0.30000000000000004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P7",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.25,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.25,
+          "upper": 1.0,
+          "coverage": 0.25,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "supported",
+              "quotes": [
+                "Tested retrieval recall on a search benchmark in Python."
+              ],
+              "lower": 0.25,
+              "upper": 0.25,
+              "explanation": "The text states a personal action that matches the criterion."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.0,
+        "cutoff": 0.55,
+        "distance": -0.55,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "P1",
+          "P6",
+          "P3"
+        ],
+        "order": [
+          "P1",
+          "P6",
+          "P3",
+          "P2",
+          "P4",
+          "P5",
+          "P7",
+          "P8"
+        ],
+        "scores": {
+          "P1": 1.0,
+          "P2": 0.44999999999999996,
+          "P3": 0.55,
+          "P4": 0.0,
+          "P5": 0.0,
+          "P6": 0.75,
+          "P7": 0.0,
+          "P8": 0.0
+        },
+        "evidence": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "coverage": 0,
+          "criteria": [
+            {
+              "id": "c1",
+              "label": "Python API",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c2",
+              "label": "Semantic search",
+              "weight": 0.3,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.3,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c3",
+              "label": "Retrieval recall",
+              "weight": 0.25,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.25,
+              "explanation": "No explicit statement establishes or denies the required action."
+            },
+            {
+              "id": "c4",
+              "label": "SQL storage",
+              "weight": 0.15,
+              "status": "unknown",
+              "quotes": [],
+              "lower": 0.0,
+              "upper": 0.15,
+              "explanation": "No explicit statement establishes or denies the required action."
+            }
+          ]
+        }
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "P8:removal",
+      "profile": "P8",
+      "kind": "removal",
+      "original": "Designed a dashboard in React.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    }
+  ],
+  "id": "bf671a9a7b67f6f4fe68"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "candidate101-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit --allowJs --checkJs false --jsx react-jsx --target es2022 --module esnext --moduleResolution bundler src/main.jsx",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@tailwindcss/vite": "4.2.1",
+    "@vitejs/plugin-react": "5.1.4",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

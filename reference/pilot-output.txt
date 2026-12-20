@@ -1,0 +1,9 @@
+sklearn 1.8.0
+P1 0.595 -> 0.151 rank 1 -> 6 flip True
+P2 0.276 -> 0.178 rank 5 -> 5 flip False
+P3 0.444 -> 0.029 rank 2 -> 8 flip True
+P4 0.167 -> 0.168 rank 6 -> 6 flip False
+P5 0.041 -> 0.000 rank 8 -> 8 flip False
+P6 0.422 -> 0.098 rank 3 -> 6 flip True
+P7 0.327 -> 0.104 rank 4 -> 6 flip False
+P8 0.048 -> 0.000 rank 7 -> 8 flip False

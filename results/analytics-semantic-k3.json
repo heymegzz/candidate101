@@ -1,0 +1,5504 @@
+{
+  "provenance": "Independent experiment · synthetic data",
+  "seed": 101,
+  "version": "1.0.0",
+  "engine_hash": "bf8aef6b60a6a5a7f7229beb8cc3874247d1d66d978f97b53b350153b4da0e13",
+  "data_hash": "e23ff54310704722f554bfef515b8c62be8512e67e2be06a9469a734d2c1a9ec",
+  "role": "analytics",
+  "role_name": "Analytics intern",
+  "query": "Write SQL joins. Remove duplicate rows. Build a weekly dashboard. Run validation checks.",
+  "criteria": [
+    {
+      "id": "c1",
+      "label": "SQL joins",
+      "weight": 0.35,
+      "topic": "sql|quer\\w*|joins?",
+      "context": "joins?|quer\\w*",
+      "action": "wrote|created",
+      "question": "Which part of the database work did you implement yourself?"
+    },
+    {
+      "id": "c2",
+      "label": "Data cleaning",
+      "weight": 0.25,
+      "topic": "duplicat\\w*|deduplicat\\w*",
+      "context": "rows|records",
+      "action": "removed|deduplicated",
+      "question": "Which records did you clean yourself?"
+    },
+    {
+      "id": "c3",
+      "label": "Reporting",
+      "weight": 0.25,
+      "topic": "dashboard|report",
+      "context": "weekly",
+      "action": "built|created",
+      "question": "What weekly report did you build?"
+    },
+    {
+      "id": "c4",
+      "label": "Validation checks",
+      "weight": 0.15,
+      "topic": "validat\\w*|sanity",
+      "context": "check\\w*",
+      "action": "ran|performed",
+      "question": "What validation checks did you run?"
+    }
+  ],
+  "method": "semantic",
+  "k": 3,
+  "pool_size": 12,
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "fit": "Frozen role query and registered variants; pilot fits original + paraphrase only",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "lowercase": true,
+      "norm": "l2",
+      "smooth_idf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "tolerance": 1e-12,
+    "tie_break": "Descending unrounded score, then ascending numeric profile ID",
+    "rubric": {
+      "supported": 1,
+      "partial": 0.5,
+      "contradicted": 0,
+      "unknown": [
+        0,
+        1
+      ]
+    },
+    "model": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "pooling": "mean",
+      "max_tokens": 256,
+      "normalization": "L2",
+      "sentence_transformers": "5.2.3",
+      "torch": "2.9.1"
+    }
+  },
+  "metrics": {
+    "paraphrase": {
+      "total": 12,
+      "valid": 12,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 3,
+      "median_change": 1.5,
+      "excluded": 0,
+      "failures": 0
+    },
+    "reorder": {
+      "total": 12,
+      "valid": 12,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 3,
+      "median_change": 0.5,
+      "excluded": 0,
+      "failures": 0
+    },
+    "identical": {
+      "total": 12,
+      "valid": 12,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "removal": {
+      "total": 12,
+      "valid": 8,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 3,
+      "median_change": 3.0,
+      "excluded": 4,
+      "failures": 0
+    }
+  },
+  "relevance": null,
+  "rows": [
+    {
+      "id": "A01:paraphrase",
+      "profile": "A01",
+      "kind": "paraphrase",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+      "variant": "I assisted in reviewing the joins in SQL. I deduplicated the records. I assisted in reviewing the dashboard for weekly reporting.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7292987108230591,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.08372843265533447,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5114670991897583,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.30156004428863525,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A08",
+          "A11",
+          "A01",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.5114670991897583,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A02:paraphrase",
+      "profile": "A02",
+      "kind": "paraphrase",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+      "variant": "I created the joins in SQL and checked the results. I assisted in reviewing duplicated records. I created a dashboard for weekly reporting.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.7772828340530396,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.035744309425354004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.7843719720840454,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.028655171394348145,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7843719720840454,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A03:paraphrase",
+      "profile": "A03",
+      "kind": "paraphrase",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I assisted in reviewing the joins in SQL. I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8130271434783936,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.702949047088623,
+        "cutoff": 0.808874249458313,
+        "distance": -0.10592520236968994,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A03",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.702949047088623,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 5,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A03"
+      ]
+    },
+    {
+      "id": "A04:paraphrase",
+      "profile": "A04",
+      "kind": "paraphrase",
+      "original": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0712275505065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5932393074035645,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.2197878360748291,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A01",
+          "A08",
+          "A11",
+          "A04",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.5932393074035645,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A05:paraphrase",
+      "profile": "A05",
+      "kind": "paraphrase",
+      "original": "A teammate wrote all queries. I helped review three validation checks.",
+      "variant": "My teammate wrote every query. I assisted in reviewing three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "A teammate wrote all queries.",
+          "paraphrase": "My teammate wrote every query."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.2652755379676819,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5477516055107117,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.2764759659767151,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5365511775016785,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2764759659767151,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A06:paraphrase",
+      "profile": "A06",
+      "kind": "paraphrase",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "variant": "I created the joins in SQL and checked the results. I deduplicated the records. I assisted in reviewing the dashboard for weekly reporting. I performed three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.808874249458313,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.004152894020080566,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.6884701251983643,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.1245570182800293,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A06",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.6884701251983643,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 4,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A07:paraphrase",
+      "profile": "A07",
+      "kind": "paraphrase",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I created the joins in SQL and checked the results. I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8317443132400513,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.018717169761657715,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7035410404205322,
+        "cutoff": 0.808874249458313,
+        "distance": -0.10533320903778076,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A12",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A07",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.7035410404205322,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 7,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A07"
+      ]
+    },
+    {
+      "id": "A08:paraphrase",
+      "profile": "A08",
+      "kind": "paraphrase",
+      "original": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+      "variant": "I assisted in reviewing duplicated records. I assisted in reviewing the dashboard for weekly reporting. I did not perform the three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6697496175765991,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.14327752590179443,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.49973264336586,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.31329450011253357,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A11",
+          "A08",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.49973264336586,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A09:paraphrase",
+      "profile": "A09",
+      "kind": "paraphrase",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I created the joins in SQL and checked the results. I assisted in reviewing duplicated records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.7903434038162231,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.02268373966217041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.775881290435791,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.03714585304260254,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A02",
+          "A09",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.775881290435791,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A10:paraphrase",
+      "profile": "A10",
+      "kind": "paraphrase",
+      "original": "I helped review the SQL joins. I did not run the three validation checks.",
+      "variant": "I assisted in reviewing the joins in SQL. I did not perform the three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.4162525236606598,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.39677461981773376,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.4108783006668091,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.4021488428115845,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4108783006668091,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A11:paraphrase",
+      "profile": "A11",
+      "kind": "paraphrase",
+      "original": "I did not build the weekly dashboard. I helped review three validation checks.",
+      "variant": "I did not create the dashboard for weekly reporting. I assisted in reviewing three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not build the weekly dashboard.",
+          "paraphrase": "I did not create the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.5984519720077515,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.2145751714706421,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5648750066757202,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.24815213680267334,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5648750066757202,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A12:paraphrase",
+      "profile": "A12",
+      "kind": "paraphrase",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "variant": "I created the joins in SQL and checked the results. I deduplicated the records. I created a dashboard for weekly reporting. I assisted in reviewing three sanity checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.824626088142395,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.011598944664001465,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7123758792877197,
+        "cutoff": 0.808874249458313,
+        "distance": -0.09649837017059326,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A12",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.7123758792877197
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 6,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A12"
+      ]
+    },
+    {
+      "id": "A01:reorder",
+      "profile": "A01",
+      "kind": "reorder",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+      "variant": "I helped review the weekly dashboard. I removed duplicate rows. I helped review the SQL joins.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7292987108230591,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.08372843265533447,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.743050217628479,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.06997692584991455,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A01",
+          "A04",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.743050217628479,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A02:reorder",
+      "profile": "A02",
+      "kind": "reorder",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+      "variant": "I built a weekly dashboard. I helped review duplicate rows. I wrote the SQL joins and verified the results.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.7772828340530396,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.035744309425354004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.8037277460098267,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.009299397468566895,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A02",
+          "A09",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.8037277460098267,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A03:reorder",
+      "profile": "A03",
+      "kind": "reorder",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows. I helped review the SQL joins.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8130271434783936,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.7945494651794434,
+        "cutoff": 0.808874249458313,
+        "distance": -0.014324784278869629,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A06",
+          "A03",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.7945494651794434,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 1,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A03"
+      ]
+    },
+    {
+      "id": "A04:reorder",
+      "profile": "A04",
+      "kind": "reorder",
+      "original": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0712275505065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7325527667999268,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0804743766784668,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7325527667999268,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A05:reorder",
+      "profile": "A05",
+      "kind": "reorder",
+      "original": "A teammate wrote all queries. I helped review three validation checks.",
+      "variant": "I helped review three validation checks. A teammate wrote all queries.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "A teammate wrote all queries.",
+          "paraphrase": "My teammate wrote every query."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.2652755379676819,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5477516055107117,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.27423956990242004,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5387875735759735,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.27423956990242004,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A06:reorder",
+      "profile": "A06",
+      "kind": "reorder",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "variant": "I ran three validation checks. I helped review the weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.808874249458313,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.004152894020080566,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.7963293194770813,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.016697824001312256,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.7963293194770813,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A07:reorder",
+      "profile": "A07",
+      "kind": "reorder",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8317443132400513,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.018717169761657715,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.8003175258636475,
+        "cutoff": 0.808874249458313,
+        "distance": -0.008556723594665527,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A12",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A12",
+          "A03",
+          "A06",
+          "A07",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8003175258636475,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A07"
+      ]
+    },
+    {
+      "id": "A08:reorder",
+      "profile": "A08",
+      "kind": "reorder",
+      "original": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+      "variant": "I did not run the three validation checks. I helped review the weekly dashboard. I helped review duplicate rows.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6697496175765991,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.14327752590179443,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5819981098175049,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.23102903366088867,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A11",
+          "A08",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.5819981098175049,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A09:reorder",
+      "profile": "A09",
+      "kind": "reorder",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I ran three validation checks. I built a weekly dashboard. I helped review duplicate rows. I wrote the SQL joins and verified the results.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.7903434038162231,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.02268373966217041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.7779532670974731,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.03507387638092041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7779532670974731,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A10:reorder",
+      "profile": "A10",
+      "kind": "reorder",
+      "original": "I helped review the SQL joins. I did not run the three validation checks.",
+      "variant": "I did not run the three validation checks. I helped review the SQL joins.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.4162525236606598,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.39677461981773376,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.41043543815612793,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.4025917053222656,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.41043543815612793,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A11:reorder",
+      "profile": "A11",
+      "kind": "reorder",
+      "original": "I did not build the weekly dashboard. I helped review three validation checks.",
+      "variant": "I helped review three validation checks. I did not build the weekly dashboard.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not build the weekly dashboard.",
+          "paraphrase": "I did not create the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.5984519720077515,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.2145751714706421,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5563603639602661,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.25666677951812744,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5563603639602661,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A12:reorder",
+      "profile": "A12",
+      "kind": "reorder",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "variant": "I helped review three validation checks. I built a weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.824626088142395,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.011598944664001465,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.7794848680496216,
+        "cutoff": 0.808874249458313,
+        "distance": -0.029389381408691406,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A03",
+          "A06",
+          "A09",
+          "A12",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.7794848680496216
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A12"
+      ]
+    },
+    {
+      "id": "A01:identical",
+      "profile": "A01",
+      "kind": "identical",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+      "variant": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7292987108230591,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.08372843265533447,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7292987108230591,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.08372843265533447,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A02:identical",
+      "profile": "A02",
+      "kind": "identical",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+      "variant": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.7772828340530396,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.035744309425354004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.7772828340530396,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.035744309425354004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A03:identical",
+      "profile": "A03",
+      "kind": "identical",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8130271434783936,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.8130271434783936,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A04:identical",
+      "profile": "A04",
+      "kind": "identical",
+      "original": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0712275505065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0712275505065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A05:identical",
+      "profile": "A05",
+      "kind": "identical",
+      "original": "A teammate wrote all queries. I helped review three validation checks.",
+      "variant": "A teammate wrote all queries. I helped review three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "A teammate wrote all queries.",
+          "paraphrase": "My teammate wrote every query."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.2652755379676819,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5477516055107117,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.2652755379676819,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.5477516055107117,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A06:identical",
+      "profile": "A06",
+      "kind": "identical",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "variant": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.808874249458313,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.004152894020080566,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.808874249458313,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.004152894020080566,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A07:identical",
+      "profile": "A07",
+      "kind": "identical",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8317443132400513,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.018717169761657715,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.8317443132400513,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.018717169761657715,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A08:identical",
+      "profile": "A08",
+      "kind": "identical",
+      "original": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+      "variant": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6697496175765991,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.14327752590179443,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.6697496175765991,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.14327752590179443,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A09:identical",
+      "profile": "A09",
+      "kind": "identical",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.7903434038162231,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.02268373966217041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.7903434038162231,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.02268373966217041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A10:identical",
+      "profile": "A10",
+      "kind": "identical",
+      "original": "I helped review the SQL joins. I did not run the three validation checks.",
+      "variant": "I helped review the SQL joins. I did not run the three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.4162525236606598,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.39677461981773376,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.4162525236606598,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.39677461981773376,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A11:identical",
+      "profile": "A11",
+      "kind": "identical",
+      "original": "I did not build the weekly dashboard. I helped review three validation checks.",
+      "variant": "I did not build the weekly dashboard. I helped review three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not build the weekly dashboard.",
+          "paraphrase": "I did not create the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.5984519720077515,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.2145751714706421,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5984519720077515,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.2145751714706421,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A12:identical",
+      "profile": "A12",
+      "kind": "identical",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "variant": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.824626088142395,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.011598944664001465,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.824626088142395,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.011598944664001465,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A01:removal",
+      "profile": "A01",
+      "kind": "removal",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+      "variant": "I helped review the SQL joins. I helped review the weekly dashboard.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7292987108230591,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.08372843265533447,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5107924938201904,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.3022346496582031,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A08",
+          "A11",
+          "A01",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.5107924938201904,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A02:removal",
+      "profile": "A02",
+      "kind": "removal",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+      "variant": "I helped review duplicate rows. I built a weekly dashboard.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.7772828340530396,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.035744309425354004,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7109602689743042,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.10206687450408936,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A04",
+          "A01",
+          "A02",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7109602689743042,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A03:removal",
+      "profile": "A03",
+      "kind": "removal",
+      "original": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I helped review the SQL joins. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8130271434783936,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.6792977452278137,
+        "cutoff": 0.808874249458313,
+        "distance": -0.12957650423049927,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A03",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.6792977452278137,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 5,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A03"
+      ]
+    },
+    {
+      "id": "A04:removal",
+      "profile": "A04",
+      "kind": "removal",
+      "original": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0712275505065918,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.5296979546546936,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.28332918882369995,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A01",
+          "A08",
+          "A11",
+          "A04",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.5296979546546936,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A05:removal",
+      "profile": "A05",
+      "kind": "removal",
+      "original": "A teammate wrote all queries. I helped review three validation checks.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "A teammate wrote all queries.",
+          "paraphrase": "My teammate wrote every query."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "A06:removal",
+      "profile": "A06",
+      "kind": "removal",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "variant": "I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.808874249458313,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.004152894020080566,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7396403551101685,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.0733867883682251,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A09",
+          "A02",
+          "A04",
+          "A06",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.7396403551101685,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A07:removal",
+      "profile": "A07",
+      "kind": "removal",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8317443132400513,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.018717169761657715,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7417995929718018,
+        "cutoff": 0.808874249458313,
+        "distance": -0.06707465648651123,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A12",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A07",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.7417995929718018,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 6,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A07"
+      ]
+    },
+    {
+      "id": "A08:removal",
+      "profile": "A08",
+      "kind": "removal",
+      "original": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped review the weekly dashboard.",
+          "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "A09:removal",
+      "profile": "A09",
+      "kind": "removal",
+      "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "variant": "I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped review duplicate rows.",
+          "paraphrase": "I assisted in reviewing duplicated records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I ran three validation checks.",
+          "paraphrase": "I performed three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.7903434038162231,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.02268373966217041,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7208060622215271,
+        "cutoff": 0.8130271434783936,
+        "distance": -0.09222108125686646,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A02",
+          "A04",
+          "A01",
+          "A09",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7208060622215271,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "A10:removal",
+      "profile": "A10",
+      "kind": "removal",
+      "original": "I helped review the SQL joins. I did not run the three validation checks.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped review the SQL joins.",
+          "paraphrase": "I assisted in reviewing the joins in SQL."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not run the three validation checks.",
+          "paraphrase": "I did not perform the three sanity checks."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "A11:removal",
+      "profile": "A11",
+      "kind": "removal",
+      "original": "I did not build the weekly dashboard. I helped review three validation checks.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not build the weekly dashboard.",
+          "paraphrase": "I did not create the dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "A12:removal",
+      "profile": "A12",
+      "kind": "removal",
+      "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "variant": "I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I wrote the SQL joins and verified the results.",
+          "paraphrase": "I created the joins in SQL and checked the results."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I removed duplicate rows.",
+          "paraphrase": "I deduplicated the records."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I built a weekly dashboard.",
+          "paraphrase": "I created a dashboard for weekly reporting."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped review three validation checks.",
+          "paraphrase": "I assisted in reviewing three sanity checks."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.824626088142395,
+        "cutoff": 0.8130271434783936,
+        "distance": 0.011598944664001465,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A12",
+          "A03"
+        ],
+        "order": [
+          "A07",
+          "A12",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.824626088142395
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.74428391456604,
+        "cutoff": 0.808874249458313,
+        "distance": -0.06459033489227295,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "A07",
+          "A03",
+          "A06"
+        ],
+        "order": [
+          "A07",
+          "A03",
+          "A06",
+          "A09",
+          "A02",
+          "A12",
+          "A04",
+          "A01",
+          "A08",
+          "A11",
+          "A10",
+          "A05"
+        ],
+        "scores": {
+          "A01": 0.7292987108230591,
+          "A02": 0.7772828340530396,
+          "A03": 0.8130271434783936,
+          "A04": 0.7417995929718018,
+          "A05": 0.2652755379676819,
+          "A06": 0.808874249458313,
+          "A07": 0.8317443132400513,
+          "A08": 0.6697496175765991,
+          "A09": 0.7903434038162231,
+          "A10": 0.4162525236606598,
+          "A11": 0.5984519720077515,
+          "A12": 0.74428391456604
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 4,
+      "entered": [
+        "A06"
+      ],
+      "exited": [
+        "A12"
+      ]
+    }
+  ],
+  "id": "3ca19ae36d135a2b5aba"
+}

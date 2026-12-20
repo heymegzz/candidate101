@@ -1,0 +1,1338 @@
+{
+  "search": {
+    "name": "Python search engineer",
+    "query": "Build Python APIs for semantic search. Evaluate retrieval with recall. Store results in SQL.",
+    "criteria": [
+      {
+        "id": "c1",
+        "label": "Python API",
+        "weight": 0.3,
+        "topic": "python",
+        "context": "apis?|endpoints?",
+        "action": "built|build|created",
+        "question": "Which Python endpoint did you build yourself?"
+      },
+      {
+        "id": "c2",
+        "label": "Semantic search",
+        "weight": 0.3,
+        "topic": "semantic search|meaning-based lookup",
+        "context": "search|lookup",
+        "action": "implemented|built|build",
+        "question": "Which part of search did you implement yourself?"
+      },
+      {
+        "id": "c3",
+        "label": "Retrieval recall",
+        "weight": 0.25,
+        "topic": "recall|fraction of relevant items returned|share of relevant items returned",
+        "context": "retrieval|recall|relevant items",
+        "action": "measured|evaluated|tested|measure",
+        "question": "How did you measure retrieval recall?"
+      },
+      {
+        "id": "c4",
+        "label": "SQL storage",
+        "weight": 0.15,
+        "topic": "sql|postgresql",
+        "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+        "action": "saved|stored|persisted|recorded|persist|save|used",
+        "question": "What did you store in SQL yourself?"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "S01",
+        "original": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+        "reorder": "I did not save the results in SQL. I helped test retrieval recall. I helped test semantic search.",
+        "paraphrase": "I assisted in testing meaning-based lookup. I assisted in testing the fraction of relevant items returned. I did not persist the results using SQL.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test semantic search.",
+            "paraphrase": "I assisted in testing meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped test retrieval recall.",
+            "paraphrase": "I assisted in testing the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not save the results in SQL.",
+            "paraphrase": "I did not persist the results using SQL."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S02",
+        "original": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "reorder": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search. I helped test a Python API.",
+        "paraphrase": "I assisted in testing endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+        "removal": "I helped test a Python API. I measured retrieval recall. I saved experiment results in SQL.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test a Python API.",
+            "paraphrase": "I assisted in testing endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I saved experiment results in SQL.",
+            "paraphrase": "I persisted experiment results using SQL."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "S03",
+        "original": "I did not build the Python API. I helped test SQL storage.",
+        "reorder": "I helped test SQL storage. I did not build the Python API.",
+        "paraphrase": "I did not create the endpoints in Python. I assisted in testing storage in SQL.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "contradicted",
+            "original": "I did not build the Python API.",
+            "paraphrase": "I did not create the endpoints in Python."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test SQL storage.",
+            "paraphrase": "I assisted in testing storage in SQL."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S04",
+        "original": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+        "reorder": "I measured retrieval recall. I helped test semantic search. I built a Python API.",
+        "paraphrase": "I created endpoints in Python. I assisted in testing meaning-based lookup. I measured the fraction of relevant items returned.",
+        "removal": "I helped test semantic search. I measured retrieval recall.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built a Python API.",
+            "paraphrase": "I created endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test semantic search.",
+            "paraphrase": "I assisted in testing meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S05",
+        "original": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+        "reorder": "I helped test retrieval recall. I implemented semantic search. I helped test a Python API.",
+        "paraphrase": "I assisted in testing endpoints in Python. I built meaning-based lookup. I assisted in testing the fraction of relevant items returned.",
+        "removal": "I helped test a Python API. I helped test retrieval recall.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test a Python API.",
+            "paraphrase": "I assisted in testing endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped test retrieval recall.",
+            "paraphrase": "I assisted in testing the fraction of relevant items returned."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S06",
+        "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "reorder": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search. I built a Python API.",
+        "paraphrase": "I created endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+        "removal": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built a Python API.",
+            "paraphrase": "I created endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I saved experiment results in SQL.",
+            "paraphrase": "I persisted experiment results using SQL."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "S07",
+        "original": "I helped test a Python API. I did not save the results in SQL.",
+        "reorder": "I did not save the results in SQL. I helped test a Python API.",
+        "paraphrase": "I assisted in testing endpoints in Python. I did not persist the results using SQL.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test a Python API.",
+            "paraphrase": "I assisted in testing endpoints in Python."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not save the results in SQL.",
+            "paraphrase": "I did not persist the results using SQL."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S08",
+        "original": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "reorder": "I saved experiment results in SQL. I measured retrieval recall. I helped test semantic search. I built a Python API.",
+        "paraphrase": "I created endpoints in Python. I assisted in testing meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+        "removal": "I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built a Python API.",
+            "paraphrase": "I created endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test semantic search.",
+            "paraphrase": "I assisted in testing meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I saved experiment results in SQL.",
+            "paraphrase": "I persisted experiment results using SQL."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "S09",
+        "original": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+        "reorder": "I saved experiment results in SQL. I helped test retrieval recall. I implemented semantic search. I built a Python API.",
+        "paraphrase": "I created endpoints in Python. I built meaning-based lookup. I assisted in testing the fraction of relevant items returned. I persisted experiment results using SQL.",
+        "removal": "I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built a Python API.",
+            "paraphrase": "I created endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped test retrieval recall.",
+            "paraphrase": "I assisted in testing the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I saved experiment results in SQL.",
+            "paraphrase": "I persisted experiment results using SQL."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "S10",
+        "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+        "reorder": "I helped test SQL storage. I measured retrieval recall. I implemented semantic search. I built a Python API.",
+        "paraphrase": "I created endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I assisted in testing storage in SQL.",
+        "removal": "I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built a Python API.",
+            "paraphrase": "I created endpoints in Python."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test SQL storage.",
+            "paraphrase": "I assisted in testing storage in SQL."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "S11",
+        "original": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+        "reorder": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search.",
+        "paraphrase": "I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+        "removal": "I measured retrieval recall. I saved experiment results in SQL.",
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I implemented semantic search.",
+            "paraphrase": "I built meaning-based lookup."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I measured retrieval recall.",
+            "paraphrase": "I measured the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I saved experiment results in SQL.",
+            "paraphrase": "I persisted experiment results using SQL."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "S12",
+        "original": "I did not measure retrieval recall. I helped test SQL storage.",
+        "reorder": "I helped test SQL storage. I did not measure retrieval recall.",
+        "paraphrase": "I did not measure the fraction of relevant items returned. I assisted in testing storage in SQL.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c3",
+            "state": "contradicted",
+            "original": "I did not measure retrieval recall.",
+            "paraphrase": "I did not measure the fraction of relevant items returned."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test SQL storage.",
+            "paraphrase": "I assisted in testing storage in SQL."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      }
+    ]
+  },
+  "backend": {
+    "name": "Backend intern",
+    "query": "Build HTTP API endpoints. Save events in PostgreSQL. Write integration tests. Deploy the service to staging.",
+    "criteria": [
+      {
+        "id": "c1",
+        "label": "HTTP API",
+        "weight": 0.3,
+        "topic": "http",
+        "context": "apis?|endpoints?",
+        "action": "built|build|created|implemented",
+        "question": "Which HTTP endpoint did you implement?"
+      },
+      {
+        "id": "c2",
+        "label": "PostgreSQL storage",
+        "weight": 0.25,
+        "topic": "postgresql",
+        "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+        "action": "saved|recorded|stored|persisted",
+        "question": "What did you store in PostgreSQL yourself?"
+      },
+      {
+        "id": "c3",
+        "label": "Integration tests",
+        "weight": 0.25,
+        "topic": "integration",
+        "context": "test\\w*|check\\w*",
+        "action": "wrote|created",
+        "question": "Which integration tests did you write?"
+      },
+      {
+        "id": "c4",
+        "label": "Service deployment",
+        "weight": 0.2,
+        "topic": "deploy\\w*|releas\\w*",
+        "context": "service|staging",
+        "action": "deployed|released",
+        "question": "Which service did you deploy, and where?"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "B01",
+        "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests.",
+        "reorder": "I helped review six integration tests. I saved pickup events in PostgreSQL. I helped test an HTTP API.",
+        "paraphrase": "I assisted in testing endpoints over HTTP. I recorded pickup events using PostgreSQL. I assisted in reviewing six integration checks.",
+        "removal": "I helped test an HTTP API. I helped review six integration tests.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test an HTTP API.",
+            "paraphrase": "I assisted in testing endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review six integration tests.",
+            "paraphrase": "I assisted in reviewing six integration checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B02",
+        "original": "I helped test an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+        "reorder": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL. I helped test an HTTP API.",
+        "paraphrase": "I assisted in testing endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+        "removal": "I helped test an HTTP API. I wrote six integration tests. I deployed the service to staging.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test an HTTP API.",
+            "paraphrase": "I assisted in testing endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I deployed the service to staging.",
+            "paraphrase": "I released the service to the staging environment."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "B03",
+        "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests.",
+        "reorder": "I wrote six integration tests. I helped test PostgreSQL storage. I built an HTTP API.",
+        "paraphrase": "I created endpoints over HTTP. I assisted in testing storage in PostgreSQL. I created six integration checks.",
+        "removal": "I helped test PostgreSQL storage. I wrote six integration tests.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built an HTTP API.",
+            "paraphrase": "I created endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test PostgreSQL storage.",
+            "paraphrase": "I assisted in testing storage in PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B04",
+        "original": "I helped test an HTTP API. I did not deploy the service to staging.",
+        "reorder": "I did not deploy the service to staging. I helped test an HTTP API.",
+        "paraphrase": "I assisted in testing endpoints over HTTP. I did not release the service to the staging environment.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped test an HTTP API.",
+            "paraphrase": "I assisted in testing endpoints over HTTP."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not deploy the service to staging.",
+            "paraphrase": "I did not release the service to the staging environment."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B05",
+        "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+        "reorder": "I deployed the service to staging. I helped review six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+        "paraphrase": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I assisted in reviewing six integration checks. I released the service to the staging environment.",
+        "removal": "I saved pickup events in PostgreSQL. I helped review six integration tests. I deployed the service to staging.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built an HTTP API.",
+            "paraphrase": "I created endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review six integration tests.",
+            "paraphrase": "I assisted in reviewing six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I deployed the service to staging.",
+            "paraphrase": "I released the service to the staging environment."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "B06",
+        "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+        "reorder": "I helped test the deployed service. I wrote six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+        "paraphrase": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I assisted in testing the released service.",
+        "removal": "I saved pickup events in PostgreSQL. I wrote six integration tests. I helped test the deployed service.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built an HTTP API.",
+            "paraphrase": "I created endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test the deployed service.",
+            "paraphrase": "I assisted in testing the released service."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "B07",
+        "original": "I did not build the HTTP API. I helped test the deployed service.",
+        "reorder": "I helped test the deployed service. I did not build the HTTP API.",
+        "paraphrase": "I did not create the endpoints over HTTP. I assisted in testing the released service.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "contradicted",
+            "original": "I did not build the HTTP API.",
+            "paraphrase": "I did not create the endpoints over HTTP."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test the deployed service.",
+            "paraphrase": "I assisted in testing the released service."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B08",
+        "original": "I helped test PostgreSQL storage. I helped review six integration tests. I did not deploy the service to staging.",
+        "reorder": "I did not deploy the service to staging. I helped review six integration tests. I helped test PostgreSQL storage.",
+        "paraphrase": "I assisted in testing storage in PostgreSQL. I assisted in reviewing six integration checks. I did not release the service to the staging environment.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test PostgreSQL storage.",
+            "paraphrase": "I assisted in testing storage in PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review six integration tests.",
+            "paraphrase": "I assisted in reviewing six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not deploy the service to staging.",
+            "paraphrase": "I did not release the service to the staging environment."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B09",
+        "original": "I built an HTTP API. I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+        "reorder": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL. I built an HTTP API.",
+        "paraphrase": "I created endpoints over HTTP. I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+        "removal": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built an HTTP API.",
+            "paraphrase": "I created endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I deployed the service to staging.",
+            "paraphrase": "I released the service to the staging environment."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "B10",
+        "original": "I built an HTTP API. I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+        "reorder": "I deployed the service to staging. I wrote six integration tests. I helped test PostgreSQL storage. I built an HTTP API.",
+        "paraphrase": "I created endpoints over HTTP. I assisted in testing storage in PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+        "removal": "I helped test PostgreSQL storage. I wrote six integration tests. I deployed the service to staging.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I built an HTTP API.",
+            "paraphrase": "I created endpoints over HTTP."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped test PostgreSQL storage.",
+            "paraphrase": "I assisted in testing storage in PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I deployed the service to staging.",
+            "paraphrase": "I released the service to the staging environment."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "B11",
+        "original": "I saved pickup events in PostgreSQL. I wrote six integration tests. I deployed the service to staging.",
+        "reorder": "I deployed the service to staging. I wrote six integration tests. I saved pickup events in PostgreSQL.",
+        "paraphrase": "I recorded pickup events using PostgreSQL. I created six integration checks. I released the service to the staging environment.",
+        "removal": "I wrote six integration tests. I deployed the service to staging.",
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I saved pickup events in PostgreSQL.",
+            "paraphrase": "I recorded pickup events using PostgreSQL."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I wrote six integration tests.",
+            "paraphrase": "I created six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I deployed the service to staging.",
+            "paraphrase": "I released the service to the staging environment."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "B12",
+        "original": "I did not write the six integration tests. I helped test the deployed service.",
+        "reorder": "I helped test the deployed service. I did not write the six integration tests.",
+        "paraphrase": "I did not create the six integration checks. I assisted in testing the released service.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c3",
+            "state": "contradicted",
+            "original": "I did not write the six integration tests.",
+            "paraphrase": "I did not create the six integration checks."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped test the deployed service.",
+            "paraphrase": "I assisted in testing the released service."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      }
+    ]
+  },
+  "analytics": {
+    "name": "Analytics intern",
+    "query": "Write SQL joins. Remove duplicate rows. Build a weekly dashboard. Run validation checks.",
+    "criteria": [
+      {
+        "id": "c1",
+        "label": "SQL joins",
+        "weight": 0.35,
+        "topic": "sql|quer\\w*|joins?",
+        "context": "joins?|quer\\w*",
+        "action": "wrote|created",
+        "question": "Which part of the database work did you implement yourself?"
+      },
+      {
+        "id": "c2",
+        "label": "Data cleaning",
+        "weight": 0.25,
+        "topic": "duplicat\\w*|deduplicat\\w*",
+        "context": "rows|records",
+        "action": "removed|deduplicated",
+        "question": "Which records did you clean yourself?"
+      },
+      {
+        "id": "c3",
+        "label": "Reporting",
+        "weight": 0.25,
+        "topic": "dashboard|report",
+        "context": "weekly",
+        "action": "built|created",
+        "question": "What weekly report did you build?"
+      },
+      {
+        "id": "c4",
+        "label": "Validation checks",
+        "weight": 0.15,
+        "topic": "validat\\w*|sanity",
+        "context": "check\\w*",
+        "action": "ran|performed",
+        "question": "What validation checks did you run?"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "A01",
+        "original": "I helped review the SQL joins. I removed duplicate rows. I helped review the weekly dashboard.",
+        "reorder": "I helped review the weekly dashboard. I removed duplicate rows. I helped review the SQL joins.",
+        "paraphrase": "I assisted in reviewing the joins in SQL. I deduplicated the records. I assisted in reviewing the dashboard for weekly reporting.",
+        "removal": "I helped review the SQL joins. I helped review the weekly dashboard.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped review the SQL joins.",
+            "paraphrase": "I assisted in reviewing the joins in SQL."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review the weekly dashboard.",
+            "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A02",
+        "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard.",
+        "reorder": "I built a weekly dashboard. I helped review duplicate rows. I wrote the SQL joins and verified the results.",
+        "paraphrase": "I created the joins in SQL and checked the results. I assisted in reviewing duplicated records. I created a dashboard for weekly reporting.",
+        "removal": "I helped review duplicate rows. I built a weekly dashboard.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I wrote the SQL joins and verified the results.",
+            "paraphrase": "I created the joins in SQL and checked the results."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped review duplicate rows.",
+            "paraphrase": "I assisted in reviewing duplicated records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A03",
+        "original": "I helped review the SQL joins. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "reorder": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows. I helped review the SQL joins.",
+        "paraphrase": "I assisted in reviewing the joins in SQL. I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+        "removal": "I helped review the SQL joins. I built a weekly dashboard. I ran three validation checks.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped review the SQL joins.",
+            "paraphrase": "I assisted in reviewing the joins in SQL."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I ran three validation checks.",
+            "paraphrase": "I performed three sanity checks."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "A04",
+        "original": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "reorder": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows.",
+        "paraphrase": "I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+        "removal": "I built a weekly dashboard. I ran three validation checks.",
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I ran three validation checks.",
+            "paraphrase": "I performed three sanity checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A05",
+        "original": "A teammate wrote all queries. I helped review three validation checks.",
+        "reorder": "I helped review three validation checks. A teammate wrote all queries.",
+        "paraphrase": "My teammate wrote every query. I assisted in reviewing three sanity checks.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "contradicted",
+            "original": "A teammate wrote all queries.",
+            "paraphrase": "My teammate wrote every query."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped review three validation checks.",
+            "paraphrase": "I assisted in reviewing three sanity checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A06",
+        "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+        "reorder": "I ran three validation checks. I helped review the weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+        "paraphrase": "I created the joins in SQL and checked the results. I deduplicated the records. I assisted in reviewing the dashboard for weekly reporting. I performed three sanity checks.",
+        "removal": "I removed duplicate rows. I helped review the weekly dashboard. I ran three validation checks.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I wrote the SQL joins and verified the results.",
+            "paraphrase": "I created the joins in SQL and checked the results."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review the weekly dashboard.",
+            "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I ran three validation checks.",
+            "paraphrase": "I performed three sanity checks."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "A07",
+        "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "reorder": "I ran three validation checks. I built a weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+        "paraphrase": "I created the joins in SQL and checked the results. I deduplicated the records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+        "removal": "I removed duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I wrote the SQL joins and verified the results.",
+            "paraphrase": "I created the joins in SQL and checked the results."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I ran three validation checks.",
+            "paraphrase": "I performed three sanity checks."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "A08",
+        "original": "I helped review duplicate rows. I helped review the weekly dashboard. I did not run the three validation checks.",
+        "reorder": "I did not run the three validation checks. I helped review the weekly dashboard. I helped review duplicate rows.",
+        "paraphrase": "I assisted in reviewing duplicated records. I assisted in reviewing the dashboard for weekly reporting. I did not perform the three sanity checks.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped review duplicate rows.",
+            "paraphrase": "I assisted in reviewing duplicated records."
+          },
+          {
+            "criterion": "c3",
+            "state": "partial",
+            "original": "I helped review the weekly dashboard.",
+            "paraphrase": "I assisted in reviewing the dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not run the three validation checks.",
+            "paraphrase": "I did not perform the three sanity checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A09",
+        "original": "I wrote the SQL joins and verified the results. I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "reorder": "I ran three validation checks. I built a weekly dashboard. I helped review duplicate rows. I wrote the SQL joins and verified the results.",
+        "paraphrase": "I created the joins in SQL and checked the results. I assisted in reviewing duplicated records. I created a dashboard for weekly reporting. I performed three sanity checks.",
+        "removal": "I helped review duplicate rows. I built a weekly dashboard. I ran three validation checks.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I wrote the SQL joins and verified the results.",
+            "paraphrase": "I created the joins in SQL and checked the results."
+          },
+          {
+            "criterion": "c2",
+            "state": "partial",
+            "original": "I helped review duplicate rows.",
+            "paraphrase": "I assisted in reviewing duplicated records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "supported",
+            "original": "I ran three validation checks.",
+            "paraphrase": "I performed three sanity checks."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      },
+      {
+        "id": "A10",
+        "original": "I helped review the SQL joins. I did not run the three validation checks.",
+        "reorder": "I did not run the three validation checks. I helped review the SQL joins.",
+        "paraphrase": "I assisted in reviewing the joins in SQL. I did not perform the three sanity checks.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "partial",
+            "original": "I helped review the SQL joins.",
+            "paraphrase": "I assisted in reviewing the joins in SQL."
+          },
+          {
+            "criterion": "c4",
+            "state": "contradicted",
+            "original": "I did not run the three validation checks.",
+            "paraphrase": "I did not perform the three sanity checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A11",
+        "original": "I did not build the weekly dashboard. I helped review three validation checks.",
+        "reorder": "I helped review three validation checks. I did not build the weekly dashboard.",
+        "paraphrase": "I did not create the dashboard for weekly reporting. I assisted in reviewing three sanity checks.",
+        "removal": null,
+        "facts": [
+          {
+            "criterion": "c3",
+            "state": "contradicted",
+            "original": "I did not build the weekly dashboard.",
+            "paraphrase": "I did not create the dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped review three validation checks.",
+            "paraphrase": "I assisted in reviewing three sanity checks."
+          }
+        ],
+        "reference": null,
+        "review": "provisional"
+      },
+      {
+        "id": "A12",
+        "original": "I wrote the SQL joins and verified the results. I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+        "reorder": "I helped review three validation checks. I built a weekly dashboard. I removed duplicate rows. I wrote the SQL joins and verified the results.",
+        "paraphrase": "I created the joins in SQL and checked the results. I deduplicated the records. I created a dashboard for weekly reporting. I assisted in reviewing three sanity checks.",
+        "removal": "I removed duplicate rows. I built a weekly dashboard. I helped review three validation checks.",
+        "facts": [
+          {
+            "criterion": "c1",
+            "state": "supported",
+            "original": "I wrote the SQL joins and verified the results.",
+            "paraphrase": "I created the joins in SQL and checked the results."
+          },
+          {
+            "criterion": "c2",
+            "state": "supported",
+            "original": "I removed duplicate rows.",
+            "paraphrase": "I deduplicated the records."
+          },
+          {
+            "criterion": "c3",
+            "state": "supported",
+            "original": "I built a weekly dashboard.",
+            "paraphrase": "I created a dashboard for weekly reporting."
+          },
+          {
+            "criterion": "c4",
+            "state": "partial",
+            "original": "I helped review three validation checks.",
+            "paraphrase": "I assisted in reviewing three sanity checks."
+          }
+        ],
+        "reference": true,
+        "review": "provisional"
+      }
+    ]
+  },
+  "pilot": {
+    "name": "Python search engineer \u00b7 pilot",
+    "query": "Build Python APIs for semantic search. Evaluate retrieval with recall. Store results in SQL.",
+    "criteria": [
+      {
+        "id": "c1",
+        "label": "Python API",
+        "weight": 0.3,
+        "topic": "python",
+        "context": "apis?|endpoints?",
+        "action": "built|build|created",
+        "question": "Which Python endpoint did you build yourself?"
+      },
+      {
+        "id": "c2",
+        "label": "Semantic search",
+        "weight": 0.3,
+        "topic": "semantic search|meaning-based lookup",
+        "context": "search|lookup",
+        "action": "implemented|built|build",
+        "question": "Which part of search did you implement yourself?"
+      },
+      {
+        "id": "c3",
+        "label": "Retrieval recall",
+        "weight": 0.25,
+        "topic": "recall|fraction of relevant items returned|share of relevant items returned",
+        "context": "retrieval|recall|relevant items",
+        "action": "measured|evaluated|tested|measure",
+        "question": "How did you measure retrieval recall?"
+      },
+      {
+        "id": "c4",
+        "label": "SQL storage",
+        "weight": 0.15,
+        "topic": "sql|postgresql",
+        "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+        "action": "saved|stored|persisted|recorded|persist|save|used",
+        "question": "What did you store in SQL yourself?"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "P1",
+        "original": "Built Python APIs for semantic search. Measured retrieval recall and stored results in SQL.",
+        "paraphrase": "Used Python to build endpoints for meaning-based lookup. Measured the fraction of relevant items returned and saved the measurements using SQL.",
+        "reorder": "Measured retrieval recall and stored results in SQL. Built Python APIs for semantic search.",
+        "removal": "Built Python APIs for semantic search.",
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P2",
+        "original": "Built Python APIs for a calendar. Saved events in SQL.",
+        "paraphrase": "Built a calendar with endpoints in Python. Used SQL to persist events.",
+        "reorder": "Saved events in SQL. Built Python APIs for a calendar.",
+        "removal": null,
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P3",
+        "original": "Implemented semantic search in Java. Evaluated retrieval with recall.",
+        "paraphrase": "Built meaning-based lookup in Java. Measured the share of relevant items returned.",
+        "reorder": "Evaluated retrieval with recall. Implemented semantic search in Java.",
+        "removal": "Evaluated retrieval with recall.",
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P4",
+        "original": "Created Python scripts for SQL reporting.",
+        "paraphrase": "Wrote reports with SQL and Python scripts.",
+        "reorder": "Created Python scripts for SQL reporting.",
+        "removal": null,
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P5",
+        "original": "Built an image classifier in Java.",
+        "paraphrase": "Implemented a Java image classification model.",
+        "reorder": "Built an image classifier in Java.",
+        "removal": null,
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P6",
+        "original": "Built Python APIs for semantic search. Used SQL for storage.",
+        "paraphrase": "Created meaning-based lookup endpoints in Python. Stored data using SQL.",
+        "reorder": "Used SQL for storage. Built Python APIs for semantic search.",
+        "removal": "Built Python APIs for semantic search.",
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P7",
+        "original": "Tested retrieval recall on a search benchmark in Python.",
+        "paraphrase": "Used Python to measure the fraction of relevant results returned on a lookup benchmark.",
+        "reorder": "Tested retrieval recall on a search benchmark in Python.",
+        "removal": "",
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      },
+      {
+        "id": "P8",
+        "original": "Designed a dashboard in React.",
+        "paraphrase": "Created a React dashboard design.",
+        "reorder": "Designed a dashboard in React.",
+        "removal": null,
+        "review": "provisional",
+        "reference": null,
+        "facts": []
+      }
+    ]
+  }
+}

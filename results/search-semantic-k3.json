@@ -1,0 +1,5504 @@
+{
+  "provenance": "Independent experiment · synthetic data",
+  "seed": 101,
+  "version": "1.0.0",
+  "engine_hash": "bf8aef6b60a6a5a7f7229beb8cc3874247d1d66d978f97b53b350153b4da0e13",
+  "data_hash": "e23ff54310704722f554bfef515b8c62be8512e67e2be06a9469a734d2c1a9ec",
+  "role": "search",
+  "role_name": "Python search engineer",
+  "query": "Build Python APIs for semantic search. Evaluate retrieval with recall. Store results in SQL.",
+  "criteria": [
+    {
+      "id": "c1",
+      "label": "Python API",
+      "weight": 0.3,
+      "topic": "python",
+      "context": "apis?|endpoints?",
+      "action": "built|build|created",
+      "question": "Which Python endpoint did you build yourself?"
+    },
+    {
+      "id": "c2",
+      "label": "Semantic search",
+      "weight": 0.3,
+      "topic": "semantic search|meaning-based lookup",
+      "context": "search|lookup",
+      "action": "implemented|built|build",
+      "question": "Which part of search did you implement yourself?"
+    },
+    {
+      "id": "c3",
+      "label": "Retrieval recall",
+      "weight": 0.25,
+      "topic": "recall|fraction of relevant items returned|share of relevant items returned",
+      "context": "retrieval|recall|relevant items",
+      "action": "measured|evaluated|tested|measure",
+      "question": "How did you measure retrieval recall?"
+    },
+    {
+      "id": "c4",
+      "label": "SQL storage",
+      "weight": 0.15,
+      "topic": "sql|postgresql",
+      "context": "stor\\w*|sav\\w*|persist\\w*|record\\w*",
+      "action": "saved|stored|persisted|recorded|persist|save|used",
+      "question": "What did you store in SQL yourself?"
+    }
+  ],
+  "method": "semantic",
+  "k": 3,
+  "pool_size": 12,
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4"
+  },
+  "settings": {
+    "fit": "Frozen role query and registered variants; pilot fits original + paraphrase only",
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "lowercase": true,
+      "norm": "l2",
+      "smooth_idf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "tolerance": 1e-12,
+    "tie_break": "Descending unrounded score, then ascending numeric profile ID",
+    "rubric": {
+      "supported": 1,
+      "partial": 0.5,
+      "contradicted": 0,
+      "unknown": [
+        0,
+        1
+      ]
+    },
+    "model": {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "pooling": "mean",
+      "max_tokens": 256,
+      "normalization": "L2",
+      "sentence_transformers": "5.2.3",
+      "torch": "2.9.1"
+    }
+  },
+  "metrics": {
+    "paraphrase": {
+      "total": 12,
+      "valid": 12,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 3,
+      "median_change": 5.5,
+      "excluded": 0,
+      "failures": 0
+    },
+    "reorder": {
+      "total": 12,
+      "valid": 12,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 3,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "identical": {
+      "total": 12,
+      "valid": 12,
+      "flips": 0,
+      "exits": 0,
+      "inside": 3,
+      "entries": 0,
+      "outside": 9,
+      "untied": 12,
+      "untied_flips": 0,
+      "median_change": 0.0,
+      "excluded": 0,
+      "failures": 0
+    },
+    "removal": {
+      "total": 12,
+      "valid": 8,
+      "flips": 3,
+      "exits": 3,
+      "inside": 3,
+      "entries": 0,
+      "outside": 5,
+      "untied": 8,
+      "untied_flips": 3,
+      "median_change": 4.0,
+      "excluded": 4,
+      "failures": 0
+    }
+  },
+  "relevance": null,
+  "rows": [
+    {
+      "id": "S01:paraphrase",
+      "profile": "S01",
+      "kind": "paraphrase",
+      "original": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+      "variant": "I assisted in testing meaning-based lookup. I assisted in testing the fraction of relevant items returned. I did not persist the results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6704505681991577,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.21630728244781494,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.4513130784034729,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.43544477224349976,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S12",
+          "S07",
+          "S03",
+          "S01"
+        ],
+        "scores": {
+          "S01": 0.4513130784034729,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S02:paraphrase",
+      "profile": "S02",
+      "kind": "paraphrase",
+      "original": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I assisted in testing endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8926016092300415,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.005843758583068848,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5613030195236206,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.32324427366256714,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S02"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.5613030195236206,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 10,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S02"
+      ]
+    },
+    {
+      "id": "S03:paraphrase",
+      "profile": "S03",
+      "kind": "paraphrase",
+      "original": "I did not build the Python API. I helped test SQL storage.",
+      "variant": "I did not create the endpoints in Python. I assisted in testing storage in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the Python API.",
+          "paraphrase": "I did not create the endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.5683784484863281,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.31837940216064453,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.4688144326210022,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.41794341802597046,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.4688144326210022,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S04:paraphrase",
+      "profile": "S04",
+      "kind": "paraphrase",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+      "variant": "I created endpoints in Python. I assisted in testing meaning-based lookup. I measured the fraction of relevant items returned.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.8259679079055786,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06078994274139404,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.43270373344421387,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.4540541172027588,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S04"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.43270373344421387,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 6,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S05:paraphrase",
+      "profile": "S05",
+      "kind": "paraphrase",
+      "original": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+      "variant": "I assisted in testing endpoints in Python. I built meaning-based lookup. I assisted in testing the fraction of relevant items returned.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7577743530273438,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1289834976196289,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5644999146461487,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.322257936000824,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S05"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.5644999146461487,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 5,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S06:paraphrase",
+      "profile": "S06",
+      "kind": "paraphrase",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I created endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8867578506469727,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.45485949516296387,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.4296877980232239,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S06"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.45485949516296387,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 9,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S06"
+      ]
+    },
+    {
+      "id": "S07:paraphrase",
+      "profile": "S07",
+      "kind": "paraphrase",
+      "original": "I helped test a Python API. I did not save the results in SQL.",
+      "variant": "I assisted in testing endpoints in Python. I did not persist the results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.5965293645858765,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2902284860610962,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.532002329826355,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.3547555208206177,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S03",
+          "S07"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.532002329826355,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S08:paraphrase",
+      "profile": "S08",
+      "kind": "paraphrase",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I created endpoints in Python. I assisted in testing meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.8845472931861877,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.002210557460784912,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5195341110229492,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.36722373962402344,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S08"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.5195341110229492,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 8,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S09:paraphrase",
+      "profile": "S09",
+      "kind": "paraphrase",
+      "original": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "variant": "I created endpoints in Python. I built meaning-based lookup. I assisted in testing the fraction of relevant items returned. I persisted experiment results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8989242911338806,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.012166440486907959,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5559937953948975,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.3285534977912903,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S02",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S09"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.5559937953948975,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 11,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S09"
+      ]
+    },
+    {
+      "id": "S10:paraphrase",
+      "profile": "S10",
+      "kind": "paraphrase",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "variant": "I created endpoints in Python. I built meaning-based lookup. I measured the fraction of relevant items returned. I assisted in testing storage in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.876343846321106,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.0104140043258667,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.5746781826019287,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.31207966804504395,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S10",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.5746781826019287,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 6,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S11:paraphrase",
+      "profile": "S11",
+      "kind": "paraphrase",
+      "original": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I built meaning-based lookup. I measured the fraction of relevant items returned. I persisted experiment results using SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1410815715789795,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.42799514532089233,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.4587627053260803,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S11"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.42799514532089233,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 4,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S12:paraphrase",
+      "profile": "S12",
+      "kind": "paraphrase",
+      "original": "I did not measure retrieval recall. I helped test SQL storage.",
+      "variant": "I did not measure the fraction of relevant items returned. I assisted in testing storage in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not measure retrieval recall.",
+          "paraphrase": "I did not measure the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.6078267693519592,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2789310812950134,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.3579212427139282,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.5288366079330444,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S07",
+          "S03",
+          "S12"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.3579212427139282
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S01:reorder",
+      "profile": "S01",
+      "kind": "reorder",
+      "original": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+      "variant": "I did not save the results in SQL. I helped test retrieval recall. I helped test semantic search.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6704505681991577,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.21630728244781494,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.6208720207214355,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2658858299255371,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6208720207214355,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S02:reorder",
+      "profile": "S02",
+      "kind": "reorder",
+      "original": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search. I helped test a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8926016092300415,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.005843758583068848,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.8352000117301941,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.04934728145599365,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S06",
+          "S08",
+          "S10",
+          "S02",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8352000117301941,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 3,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S02"
+      ]
+    },
+    {
+      "id": "S03:reorder",
+      "profile": "S03",
+      "kind": "reorder",
+      "original": "I did not build the Python API. I helped test SQL storage.",
+      "variant": "I helped test SQL storage. I did not build the Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the Python API.",
+          "paraphrase": "I did not create the endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.5683784484863281,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.31837940216064453,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5652766227722168,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.32148122787475586,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5652766227722168,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S04:reorder",
+      "profile": "S04",
+      "kind": "reorder",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+      "variant": "I measured retrieval recall. I helped test semantic search. I built a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.8259679079055786,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06078994274139404,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.7742173671722412,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.11254048347473145,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.7742173671722412,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S05:reorder",
+      "profile": "S05",
+      "kind": "reorder",
+      "original": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+      "variant": "I helped test retrieval recall. I implemented semantic search. I helped test a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7577743530273438,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1289834976196289,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7489985227584839,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.13775932788848877,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7489985227584839,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S06:reorder",
+      "profile": "S06",
+      "kind": "reorder",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search. I built a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8867578506469727,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.8379205465316772,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.0466267466545105,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S08",
+          "S10",
+          "S06",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8379205465316772,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 2,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S06"
+      ]
+    },
+    {
+      "id": "S07:reorder",
+      "profile": "S07",
+      "kind": "reorder",
+      "original": "I helped test a Python API. I did not save the results in SQL.",
+      "variant": "I did not save the results in SQL. I helped test a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.5965293645858765,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2902284860610962,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5616085529327393,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.3251492977142334,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S03",
+          "S07"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5616085529327393,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 1,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S08:reorder",
+      "profile": "S08",
+      "kind": "reorder",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I saved experiment results in SQL. I measured retrieval recall. I helped test semantic search. I built a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.8845472931861877,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.002210557460784912,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.8224204182624817,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06433743238449097,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S10",
+          "S04",
+          "S08",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8224204182624817,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S09:reorder",
+      "profile": "S09",
+      "kind": "reorder",
+      "original": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "variant": "I saved experiment results in SQL. I helped test retrieval recall. I implemented semantic search. I built a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8989242911338806,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.012166440486907959,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.830277144908905,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.054270148277282715,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S02",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S09",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.830277144908905,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 4,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S09"
+      ]
+    },
+    {
+      "id": "S10:reorder",
+      "profile": "S10",
+      "kind": "reorder",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "variant": "I helped test SQL storage. I measured retrieval recall. I implemented semantic search. I built a Python API.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.876343846321106,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.0104140043258667,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.8379202485084534,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.04883760213851929,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.8379202485084534,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S11:reorder",
+      "profile": "S11",
+      "kind": "reorder",
+      "original": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I saved experiment results in SQL. I measured retrieval recall. I implemented semantic search.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1410815715789795,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7414383888244629,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.14531946182250977,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7414383888244629,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S12:reorder",
+      "profile": "S12",
+      "kind": "reorder",
+      "original": "I did not measure retrieval recall. I helped test SQL storage.",
+      "variant": "I helped test SQL storage. I did not measure retrieval recall.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not measure retrieval recall.",
+          "paraphrase": "I did not measure the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.6078267693519592,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2789310812950134,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.6013992428779602,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.28535860776901245,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6013992428779602
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S01:identical",
+      "profile": "S01",
+      "kind": "identical",
+      "original": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+      "variant": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 9,
+        "score": 0.6704505681991577,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.21630728244781494,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.6704505681991577,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.21630728244781494,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S02:identical",
+      "profile": "S02",
+      "kind": "identical",
+      "original": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8926016092300415,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.005843758583068848,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 2,
+        "score": 0.8926016092300415,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.005843758583068848,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S03:identical",
+      "profile": "S03",
+      "kind": "identical",
+      "original": "I did not build the Python API. I helped test SQL storage.",
+      "variant": "I did not build the Python API. I helped test SQL storage.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the Python API.",
+          "paraphrase": "I did not create the endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 12,
+        "score": 0.5683784484863281,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.31837940216064453,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5683784484863281,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.31837940216064453,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S04:identical",
+      "profile": "S04",
+      "kind": "identical",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+      "variant": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.8259679079055786,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06078994274139404,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.8259679079055786,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06078994274139404,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S05:identical",
+      "profile": "S05",
+      "kind": "identical",
+      "original": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+      "variant": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7577743530273438,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1289834976196289,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7577743530273438,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1289834976196289,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S06:identical",
+      "profile": "S06",
+      "kind": "identical",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8867578506469727,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 3,
+        "score": 0.8867578506469727,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S07:identical",
+      "profile": "S07",
+      "kind": "identical",
+      "original": "I helped test a Python API. I did not save the results in SQL.",
+      "variant": "I helped test a Python API. I did not save the results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 11,
+        "score": 0.5965293645858765,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2902284860610962,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 11,
+        "score": 0.5965293645858765,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2902284860610962,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S08:identical",
+      "profile": "S08",
+      "kind": "identical",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.8845472931861877,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.002210557460784912,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 4,
+        "score": 0.8845472931861877,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.002210557460784912,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S09:identical",
+      "profile": "S09",
+      "kind": "identical",
+      "original": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "variant": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8989242911338806,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.012166440486907959,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 1,
+        "score": 0.8989242911338806,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.012166440486907959,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S10:identical",
+      "profile": "S10",
+      "kind": "identical",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "variant": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.876343846321106,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.0104140043258667,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 5,
+        "score": 0.876343846321106,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.0104140043258667,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S11:identical",
+      "profile": "S11",
+      "kind": "identical",
+      "original": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1410815715789795,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1410815715789795,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S12:identical",
+      "profile": "S12",
+      "kind": "identical",
+      "original": "I did not measure retrieval recall. I helped test SQL storage.",
+      "variant": "I did not measure retrieval recall. I helped test SQL storage.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not measure retrieval recall.",
+          "paraphrase": "I did not measure the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 10,
+        "score": 0.6078267693519592,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2789310812950134,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 10,
+        "score": 0.6078267693519592,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2789310812950134,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 0,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S01:removal",
+      "profile": "S01",
+      "kind": "removal",
+      "original": "I helped test semantic search. I helped test retrieval recall. I did not save the results in SQL.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "S02:removal",
+      "profile": "S02",
+      "kind": "removal",
+      "original": "I helped test a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I helped test a Python API. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 2,
+        "score": 0.8926016092300415,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.005843758583068848,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 6,
+        "score": 0.7711808681488037,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.11336642503738403,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S02",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.7711808681488037,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 4,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S02"
+      ]
+    },
+    {
+      "id": "S03:removal",
+      "profile": "S03",
+      "kind": "removal",
+      "original": "I did not build the Python API. I helped test SQL storage.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "contradicted",
+          "original": "I did not build the Python API.",
+          "paraphrase": "I did not create the endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "S04:removal",
+      "profile": "S04",
+      "kind": "removal",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall.",
+      "variant": "I helped test semantic search. I measured retrieval recall.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 6,
+        "score": 0.8259679079055786,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.06078994274139404,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.6328296065330505,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.2539282441139221,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S05",
+          "S11",
+          "S01",
+          "S04",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.6328296065330505,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S05:removal",
+      "profile": "S05",
+      "kind": "removal",
+      "original": "I helped test a Python API. I implemented semantic search. I helped test retrieval recall.",
+      "variant": "I helped test a Python API. I helped test retrieval recall.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 7,
+        "score": 0.7577743530273438,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1289834976196289,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 9,
+        "score": 0.6267135739326477,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.26004427671432495,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S11",
+          "S01",
+          "S05",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.6267135739326477,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 2,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S06:removal",
+      "profile": "S06",
+      "kind": "removal",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 3,
+        "score": 0.8867578506469727,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.0,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.13887101411819458,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S08"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S06",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.7456762790679932,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 4,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S06"
+      ]
+    },
+    {
+      "id": "S07:removal",
+      "profile": "S07",
+      "kind": "removal",
+      "original": "I helped test a Python API. I did not save the results in SQL.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "partial",
+          "original": "I helped test a Python API.",
+          "paraphrase": "I assisted in testing endpoints in Python."
+        },
+        {
+          "criterion": "c4",
+          "state": "contradicted",
+          "original": "I did not save the results in SQL.",
+          "paraphrase": "I did not persist the results using SQL."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    },
+    {
+      "id": "S08:removal",
+      "profile": "S08",
+      "kind": "removal",
+      "original": "I built a Python API. I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I helped test semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "partial",
+          "original": "I helped test semantic search.",
+          "paraphrase": "I assisted in testing meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 4,
+        "score": 0.8845472931861877,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.002210557460784912,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.719918966293335,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1668388843536377,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S08",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.719918966293335,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 4,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S09:removal",
+      "profile": "S09",
+      "kind": "removal",
+      "original": "I built a Python API. I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "variant": "I implemented semantic search. I helped test retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "partial",
+          "original": "I helped test retrieval recall.",
+          "paraphrase": "I assisted in testing the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 1,
+        "score": 0.8989242911338806,
+        "cutoff": 0.8867578506469727,
+        "distance": 0.012166440486907959,
+        "inside": true,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 7,
+        "score": 0.7560588717460632,
+        "cutoff": 0.8845472931861877,
+        "distance": -0.1284884214401245,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S02",
+          "S06",
+          "S08"
+        ],
+        "order": [
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S09",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.7560588717460632,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": true,
+      "rank_change": 6,
+      "entered": [
+        "S08"
+      ],
+      "exited": [
+        "S09"
+      ]
+    },
+    {
+      "id": "S10:removal",
+      "profile": "S10",
+      "kind": "removal",
+      "original": "I built a Python API. I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "variant": "I implemented semantic search. I measured retrieval recall. I helped test SQL storage.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c1",
+          "state": "supported",
+          "original": "I built a Python API.",
+          "paraphrase": "I created endpoints in Python."
+        },
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 5,
+        "score": 0.876343846321106,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.0104140043258667,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 8,
+        "score": 0.7230997681617737,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.16365808248519897,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S04",
+          "S05",
+          "S11",
+          "S10",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.7230997681617737,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 3,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S11:removal",
+      "profile": "S11",
+      "kind": "removal",
+      "original": "I implemented semantic search. I measured retrieval recall. I saved experiment results in SQL.",
+      "variant": "I measured retrieval recall. I saved experiment results in SQL.",
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c2",
+          "state": "supported",
+          "original": "I implemented semantic search.",
+          "paraphrase": "I built meaning-based lookup."
+        },
+        {
+          "criterion": "c3",
+          "state": "supported",
+          "original": "I measured retrieval recall.",
+          "paraphrase": "I measured the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "supported",
+          "original": "I saved experiment results in SQL.",
+          "paraphrase": "I persisted experiment results using SQL."
+        }
+      ],
+      "status": "valid",
+      "before": {
+        "rank": 8,
+        "score": 0.7456762790679932,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.1410815715789795,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S11",
+          "S01",
+          "S12",
+          "S07",
+          "S03"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.7456762790679932,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "after": {
+        "rank": 12,
+        "score": 0.5643165707588196,
+        "cutoff": 0.8867578506469727,
+        "distance": -0.3224412798881531,
+        "inside": false,
+        "tie": false,
+        "shortlist": [
+          "S09",
+          "S02",
+          "S06"
+        ],
+        "order": [
+          "S09",
+          "S02",
+          "S06",
+          "S08",
+          "S10",
+          "S04",
+          "S05",
+          "S01",
+          "S12",
+          "S07",
+          "S03",
+          "S11"
+        ],
+        "scores": {
+          "S01": 0.6704505681991577,
+          "S02": 0.8926016092300415,
+          "S03": 0.5683784484863281,
+          "S04": 0.8259679079055786,
+          "S05": 0.7577743530273438,
+          "S06": 0.8867578506469727,
+          "S07": 0.5965293645858765,
+          "S08": 0.8845472931861877,
+          "S09": 0.8989242911338806,
+          "S10": 0.876343846321106,
+          "S11": 0.5643165707588196,
+          "S12": 0.6078267693519592
+        },
+        "evidence": null
+      },
+      "flip": false,
+      "rank_change": 4,
+      "entered": [],
+      "exited": []
+    },
+    {
+      "id": "S12:removal",
+      "profile": "S12",
+      "kind": "removal",
+      "original": "I did not measure retrieval recall. I helped test SQL storage.",
+      "variant": null,
+      "review": "provisional",
+      "facts": [
+        {
+          "criterion": "c3",
+          "state": "contradicted",
+          "original": "I did not measure retrieval recall.",
+          "paraphrase": "I did not measure the fraction of relevant items returned."
+        },
+        {
+          "criterion": "c4",
+          "state": "partial",
+          "original": "I helped test SQL storage.",
+          "paraphrase": "I assisted in testing storage in SQL."
+        }
+      ],
+      "status": "excluded",
+      "reason": "No removable supported statement."
+    }
+  ],
+  "id": "d34cde19fbaeb3357167"
+}
