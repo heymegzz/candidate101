@@ -87,6 +87,14 @@ python -m candidate101 llm --role pilot --k 3 --cap 60 --out results-provider
 
 The adapter uses the Responses API with strict structured output and a 20-second timeout. The provider selects literal sentence quotes. The local rubric validates quote support and computes bounds. Two uncached evaluations of each original measure unchanged-input variation before paired evaluation. A repeat failure produces an error record and aborts the wording comparison. Trial failures have their own row status. Request count is capped, and successful paired evaluations are cached for the CLI process. The app exposes a disabled LLM option explaining the CLI requirements. Verification used a mock transport.
 
+## Evidence rules in 1.1.1
+
+The Missing evidence tab uses one preselected analytics profile and three scripted replies. The question appears when resolving one unknown at full credit could move the profile into the top three using the same score and ID ordering as the benchmark. The rubric ranks by the lower bound. An explicit denial closes the interval for that criterion unless another quote conflicts. These are claims about ownership. Correctness and ability remain unverified.
+
+The local extractor recognizes bounded phrases such as “I implemented SQL joins” and “I wrote no joins”. A generic query or an explicitly wrong join leaves ownership of a successful join unresolved. This is a rule-based parser with limited vocabulary and clause handling. The public API accepts only the scripted options.
+
+The original 1.1.0 reports in `results/` are frozen. Reproduce into a separate folder using the command above. Engine hashes, versions and run IDs change with this release. Compare the rows, metrics and relevance fields for experimental equivalence.
+
 ## API, storage and deployment
 
 - `GET /api/health`, `GET /api/roles`, `GET /api/methods` and `GET /api/default` report health, the bounded case inventory and the startup benchmark.

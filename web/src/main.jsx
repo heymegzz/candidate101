@@ -197,7 +197,9 @@ function Missing() {
   const [sample, setSample] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [attempt, setAttempt] = useState(null)
   async function answer(reply = null) {
+    setAttempt(reply)
     setBusy(true)
     setError('')
     try { setSample(await api('clarify', { reply })) }
@@ -206,9 +208,9 @@ function Missing() {
   }
   useEffect(() => { answer() }, [])
   return <section className="section">
-    <div className="section-head"><div><h2>Missing evidence</h2><p className="muted">New information · excluded from wording metrics</p></div>
+    <div className="section-head"><div><h2>Missing evidence</h2><p className="muted">Fixed synthetic example · scripted replies · excluded from wording metrics</p></div>
       <button onClick={() => answer()} disabled={busy || !sample?.reply}>Reset reply</button></div>
-    {error && <p role="alert">{error} <button onClick={() => answer()}>Retry</button></p>}
+    {error && <p role="alert">{error} <button onClick={() => answer(attempt)}>Retry</button></p>}
     {!sample && busy && <p role="status">Loading the evidence case…</p>}
     {sample && <>
       <div className="pair-grid">
@@ -219,8 +221,10 @@ function Missing() {
         </div>
         <div className="panel padded prose-copy">
           <h3>{sample.question ?? 'No question selected'}</h3><p>{sample.reason}</p>
+          <p className="muted">The rubric ranks by the lower score. A denial lowers the upper bound. Replies are unverified claims.</p>
           <div className="replies">{Object.entries(sample.replies).map(([id, reply]) => <button key={id} disabled={busy}
             aria-pressed={sample.reply === reply} onClick={() => answer(id)}>“{reply}”</button>)}</div>
+          {sample.after.tie && <p className="muted">Scores tie at the cutoff. The lower profile ID wins the tie.</p>}
           <p role="status">{sample.reply ? (sample.flip ? 'The profile crossed the cutoff.' :
             sample.before.score === sample.after.score ? 'The conservative score and shortlist decision held.' : 'The score changed. Shortlist membership held.') : ''}</p>
         </div>
@@ -283,7 +287,7 @@ function App() {
       <section className="hero">
         <p className="eyebrow"><span></span> Independent experiment · synthetic data</p>
         <h1>Same work. Different wording.<br /><em>Same shortlist?</em></h1>
-        <p className="subtitle">Edit one synthetic profile at a time. See whether its rank crosses the shortlist boundary.</p>
+        <p className="subtitle">Each trial edits one synthetic profile. A flip means that profile entered or left the shortlist.</p>
       </section>
       {!run && !error && <p role="status">Computing the local benchmark…</p>}
       {error && <div className="error" role="alert">{error} {!run && <button onClick={initialize}>Retry</button>}</div>}
@@ -295,7 +299,7 @@ function App() {
           <label>Text change<select value={kind} onChange={e => setKind(e.target.value)}>{Object.entries(transformations).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label>
           <button onClick={reset}>Reset</button>
         </fieldset>
-        <div className="runline"><span><strong>LOCAL RUN</strong> <code>{run.id}</code> <span>·</span> {run.pool_size} profiles <span>·</span> {counts.valid} valid trials{run.settings.model?.source === 'precomputed' && <> <span>·</span> Precomputed MiniLM embeddings</>}</span>
+        <div className="runline"><span><strong>BENCHMARK RUN</strong> <code>{run.id}</code> <span>·</span> {run.pool_size} profiles <span>·</span> {counts.valid} valid trials{run.settings.model?.source === 'precomputed' && <> <span>·</span> Precomputed MiniLM embeddings</>}</span>
           <div className="run-actions"><a href="#method-comparison">Compare methods</a><Downloads run={run} /></div></div>
         <div className="result" aria-live="polite">
           <div className="result-count">{ratio(counts.flips, counts.valid)}</div>

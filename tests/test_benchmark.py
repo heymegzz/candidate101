@@ -115,3 +115,56 @@ def test_clarification(reply, state, flip):
     assert answer["flip"] == flip
     if reply == "unsure":
         assert answer["before"] == answer["after"]
+
+
+@pytest.mark.parametrize("reply, expected", [
+    ("I wrote no joins.", "contradicted"),
+    ("I wrote no SQL joins.", "contradicted"),
+    ("I implemented none of the joins.", "contradicted"),
+    ("I didn’t implement any SQL joins.", "contradicted"),
+    ("My teammate implemented all SQL joins.", "contradicted"),
+    ("I implemented SQL joins.", "supported"),
+    ("I was responsible for writing the SQL joins.", "supported"),
+    ("I never wrote Java, but I wrote the joins.", "supported"),
+    ("I helped review SQL joins.", "partial"),
+    ("I wrote a query.", "unknown"),
+    ("I did not review SQL joins.", "unknown"),
+    ("I wrote the wrong joins.", "unknown"),
+    ("I wrote documentation about SQL joins.", "unknown"),
+    ("I don't remember.", "unknown"),
+])
+def test_sql_claims_in_worked_example(reply, expected):
+    source = clarify()["original"]
+    result = assess(f"{source} {reply}", bench.ROLES["analytics"]["criteria"])
+    joins = result["criteria"][0]
+    assert joins["status"] == expected
+    assert joins["quotes"] == ([] if expected == "unknown" else [reply])
+    assert result["lower"] == pytest.approx(.65 + joins["lower"])
+    assert result["upper"] == pytest.approx(.65 + joins["upper"])
+    assert joins["lower"] == {"supported": .35, "partial": .175}.get(expected, 0)
+    assert joins["upper"] == (.35 if expected == "unknown" else joins["lower"])
+
+
+def test_conflicting_ownership_retains_both_quotes_and_uncertainty():
+    claims = ["I implemented SQL joins.", "I wrote no joins."]
+    result = assess(" ".join(claims), bench.ROLES["analytics"]["criteria"])
+    joins = result["criteria"][0]
+    assert joins["quotes"] == claims
+    assert (joins["lower"], joins["upper"]) == (0, .35)
+
+
+def test_denial_scoped_to_action():
+    result = assess("I built no Python APIs but I measured retrieval recall.", bench.ROLES["search"]["criteria"])
+    assert [item["status"] for item in result["criteria"]] == [
+        "contradicted", "unknown", "supported", "unknown"
+    ]
+
+
+@pytest.mark.parametrize("third_id, should_ask", [("A03", False), ("A05", True)])
+def test_question_selection_respects_id_tie_break(monkeypatch, third_id, should_ask):
+    role = bench.ROLES["analytics"]
+    case = next(p for p in role["profiles"] if p["id"] == "A04")
+    full = case["original"] + " I implemented SQL joins."
+    rivals = [{"id": pid, "original": full, "facts": []} for pid in ["A01", "A02", third_id]]
+    monkeypatch.setitem(role, "profiles", [case, *rivals, {"id": "A06", "original": "", "facts": []}])
+    assert bool(clarify()["question"]) is should_ask

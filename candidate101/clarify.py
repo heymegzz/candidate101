@@ -9,7 +9,7 @@ REPLIES = {
 
 
 def clarify(reply=None):
-    from .benchmark import ROLES, EPSILON, comparison, position
+    from .benchmark import ROLES, comparison, position, rank
 
     role = ROLES["analytics"]
     criteria = role["criteria"]
@@ -23,9 +23,15 @@ def clarify(reply=None):
     # Use the rival just inside/outside the boundary with the edited profile removed.
     rivals = {pid: value for pid, value in baseline.items() if pid != key}
     _, threshold, _ = position(rivals, k)
-    unresolved = [item for item in before["criteria"] if item["status"] == "unknown"
-                  and baseline[key] <= threshold + EPSILON
-                  and baseline[key] + item["upper"] - item["lower"] >= threshold - EPSILON]
+
+    def can_enter(item):
+        if item["status"] != "unknown":
+            return False
+        best = baseline[key] + item["upper"]
+        optimistic = {**baseline, key: best}
+        return key not in rank(baseline)[:k] and key in rank(optimistic)[:k]
+
+    unresolved = [item for item in before["criteria"] if can_enter(item)]
     chosen = max(unresolved, key=lambda item: item["weight"], default=None)
     if reply and not chosen:
         raise ValueError("No unresolved criterion could affect the cutoff.")
@@ -34,6 +40,6 @@ def clarify(reply=None):
     new_scores = dict(baseline, **{key: after["lower"]})
     return dict(profile=key, role=role["name"], k=k, original=text, replies=REPLIES if chosen else {},
                 question=next(c["question"] for c in criteria if c["id"]==chosen["id"]) if chosen else None,
-                reason=(f"{chosen['label']} could add up to {chosen['weight']:.2f}. The rival to pass scores {threshold:.2f}."
-                        if chosen else "No single unresolved criterion can reach the boundary."),
+                reason=(f"{chosen['label']} could add up to {chosen['weight']:.2f}. The rival at K scores {threshold:.2f}."
+                        if chosen else "No single unresolved criterion can change membership."),
                 reply=appended, **comparison(key, baseline, new_scores, k, before, after))

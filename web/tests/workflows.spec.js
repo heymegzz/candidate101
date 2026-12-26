@@ -103,3 +103,15 @@ test('mobile layout and keyboard focus', async ({ page }) => {
   await expect(page.getByRole('button', { name: /I wrote the joins/ })).toBeVisible()
   expect(await overflow()).toBe(false)
 })
+
+test('retry submits the selected reply again', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Missing evidence' }).click()
+  const owned = page.getByRole('button', { name: /I wrote the joins/ })
+  await expect(owned).toBeVisible()
+  await page.route('**/api/clarify', route => route.fulfill({ status: 503 }), { times: 1 })
+  await owned.click()
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(owned).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('status')).toHaveText('The profile crossed the cutoff.')
+})
